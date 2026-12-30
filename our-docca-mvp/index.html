@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e1f3d">
+<title>우리 버전 Docca · 우리동네우동 운영실 (샘플 데모)</title>
+<style>
+  :root{
+    --bg:#f6f4ef;
+    --surface:#ffffff;
+    --surface-2:#fbfaf7;
+    --ink:#14213d;
+    --ink-2:#334155;
+    --muted:#6b7280;
+    --line:#e7e3da;
+    --navy:#0e1f3d;
+    --emerald:#0f9d78;
+    --emerald-dark:#0b7d5f;
+    --emerald-soft:#e7f7f1;
+    --orange:#f07a1f;
+    --orange-soft:#fff1e3;
+    --amber-soft:#fff4d6;
+    --amber-ink:#7a5200;
+    --radius:18px;
+    --shadow:0 1px 2px rgba(15,23,42,.04), 0 8px 24px rgba(15,23,42,.05);
+  }
+  *{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+    line-height:1.55;
+    letter-spacing:-0.01em;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{ max-width:1080px; margin:0 auto; padding:22px 20px 48px; }
+
+  /* ── Top bar ── */
+  .topbar{ display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; padding:4px 0 16px; }
+  .brand{ display:flex; align-items:center; gap:12px; min-width:0; }
+  .logo{ width:46px; height:46px; border-radius:14px; background:var(--navy); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:20px; position:relative; overflow:hidden; flex:0 0 auto; box-shadow:0 6px 14px rgba(14,31,61,.22); }
+  .logo::after{ content:""; position:absolute; right:-10px; top:-10px; width:26px; height:26px; border-radius:50%; background:var(--orange); }
+  .brand-title{ font-size:19px; font-weight:800; letter-spacing:-0.02em; display:flex; align-items:center; gap:8px; flex-wrap:wrap; line-height:1.3; }
+  .brand-sub{ font-size:12.5px; color:var(--muted); margin-top:2px; }
+  .demo-badge{ display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:800; color:#8a4b00; background:var(--orange-soft); border:1px solid #ffd9b8; padding:3px 9px; border-radius:999px; white-space:nowrap; }
+  .save-state{ font-size:12px; color:var(--emerald-dark); background:var(--emerald-soft); border:1px solid #bfe8d9; padding:6px 11px; border-radius:999px; font-weight:800; white-space:nowrap; transition:all .2s; }
+  .save-state.flash{ background:var(--emerald); color:#fff; border-color:var(--emerald); }
+
+  /* ── Tabs ── */
+  .tabs{ display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; margin:2px 0 20px; }
+  .tab-btn{ appearance:none; border:1.5px solid var(--line); background:var(--surface); color:var(--ink-2); border-radius:14px; padding:11px 10px; font:inherit; font-size:14px; font-weight:800; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px; transition:all .15s; text-align:center; line-height:1.25; box-shadow:0 1px 2px rgba(15,23,42,.03); }
+  .tab-btn:hover{ border-color:#c9c3b5; transform:translateY(-1px); }
+  .tab-btn.active{ background:var(--navy); color:#fff; border-color:var(--navy); box-shadow:0 8px 18px rgba(14,31,61,.22); }
+  .tab-count{ display:inline-flex; align-items:center; justify-content:center; min-width:20px; height:20px; padding:0 6px; border-radius:999px; background:var(--orange); color:#fff; font-size:11.5px; font-weight:800; }
+  .tab-btn.active .tab-count{ background:#fff; color:var(--orange); }
+
+  /* ── Panels ── */
+  .tab-panel{ display:none; animation:fadeIn .18s ease; }
+  .tab-panel.active{ display:block; }
+  @keyframes fadeIn{ from{ opacity:0; transform:translateY(4px);} to{ opacity:1; transform:none;} }
+
+  .hero{ display:flex; align-items:flex-start; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:14px; }
+  .eyebrow{ font-size:12px; font-weight:800; color:var(--emerald-dark); letter-spacing:.02em; margin-bottom:4px; }
+  h1{ font-size:23px; margin:0; letter-spacing:-0.03em; line-height:1.25; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .hero-sub{ margin:6px 0 0; color:var(--muted); font-size:13.5px; }
+  .hero-sub b{ color:var(--navy); }
+
+  .panel{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow); }
+  .panel-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
+  .panel-title{ font-size:15px; font-weight:800; display:flex; align-items:center; gap:7px; letter-spacing:-0.02em; }
+  .panel-unit{ font-size:11.5px; color:var(--muted); }
+
+  .ex-badge{ display:inline-flex; align-items:center; font-size:10.5px; font-weight:800; color:var(--amber-ink); background:var(--amber-soft); border:1px solid #f2dca0; padding:1px 7px; border-radius:999px; vertical-align:middle; letter-spacing:0; }
+  .tmp-badge{ display:inline-flex; align-items:center; font-size:12px; font-weight:800; color:#8a4b00; background:var(--orange-soft); border:1px solid #ffd0a1; padding:2px 10px; border-radius:999px; letter-spacing:0; }
+  .req-badge{ display:inline-flex; align-items:center; font-size:11px; font-weight:800; color:#8c1d1d; background:#fee2e2; border:1px solid #fecaca; padding:2px 8px; border-radius:999px; white-space:nowrap; }
+
+  /* ── KPI ── */
+  .kpi-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+  .kpi{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:16px 16px 14px; box-shadow:var(--shadow); position:relative; overflow:hidden; }
+  .kpi::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--emerald); }
+  .kpi:nth-child(2)::before{ background:var(--orange); }
+  .kpi:nth-child(3)::before{ background:var(--navy); }
+  .kpi:nth-child(4)::before{ background:#e0a800; }
+  .kpi-head{ display:flex; align-items:center; justify-content:space-between; gap:6px; }
+  .kpi-label{ font-size:12.5px; color:var(--muted); font-weight:800; }
+  .kpi-val{ font-size:29px; font-weight:800; letter-spacing:-0.03em; margin-top:6px; line-height:1.1; color:var(--navy); font-variant-numeric:tabular-nums; }
+  .kpi-unit{ font-size:13px; font-weight:800; color:var(--muted); margin-left:3px; }
+  .kpi-sub{ font-size:11.5px; color:var(--muted); margin-top:6px; }
+  .kpi-note{ font-size:11.5px; color:#8a92a3; margin:8px 2px 14px; }
+
+  .progress-panel{ margin-bottom:12px; }
+  .progress-meta{ font-size:13px; color:var(--muted); }
+  .progress-meta b{ color:var(--navy); }
+  .progress-track{ height:14px; border-radius:999px; background:#efebe2; overflow:hidden; }
+  .progress-fill{ height:100%; width:0%; background:linear-gradient(90deg, var(--emerald), #34c79e); border-radius:999px; transition:width .35s ease; }
+  .progress-sub{ margin-top:9px; font-size:12.5px; color:var(--muted); }
+
+  .chart-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .chart-box svg{ width:100%; height:auto; display:block; }
+  .foot-note{ font-size:11.5px; color:#98a0ae; margin:10px 2px 0; }
+
+  /* ── Callout ── */
+  .callout{ display:flex; gap:10px; align-items:flex-start; background:#fff8ee; border:1px solid #f5ddbe; border-left:5px solid var(--orange); border-radius:14px; padding:13px 15px; margin-bottom:14px; font-size:13.5px; }
+  .callout-ico{ font-size:18px; line-height:1.2; }
+  .callout-sub{ color:#8a6a47; font-size:12.5px; }
+  .callout-tmp{ background:#f2f8f6; border-color:#bfe3d8; border-left-color:var(--emerald); }
+  .callout-tmp .callout-sub{ color:#3f6b5f; }
+
+  /* ── Cards ── */
+  .cards{ display:flex; flex-direction:column; gap:14px; }
+  .card{ background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:20px; box-shadow:var(--shadow); transition:border-color .2s; }
+  .card.is-decided{ border-color:#cfe7dd; }
+  .card-top{ display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
+  .chips{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+  .chip{ font-size:11.5px; font-weight:800; color:var(--ink-2); background:#f2efe8; border-radius:999px; padding:3px 10px; }
+  .status-pill{ font-size:12px; font-weight:800; padding:4px 11px; border-radius:999px; white-space:nowrap; }
+  .st-pending{ background:var(--amber-soft); color:var(--amber-ink); border:1px solid #f0d68f; }
+  .st-approved{ background:var(--emerald-soft); color:var(--emerald-dark); border:1px solid #a9e2cf; }
+  .st-held{ background:#eef0f3; color:#4b5563; border:1px solid #d9dde3; }
+  .card-title{ font-size:17.5px; margin:0 0 5px; letter-spacing:-0.02em; line-height:1.35; }
+  .card-desc{ margin:0 0 12px; font-size:13.5px; color:var(--muted); }
+  .compare{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .cmp{ border-radius:14px; padding:12px 13px; border:1px solid transparent; min-width:0; }
+  .cmp-before{ background:#f6f4ef; border-color:#e7e2d7; }
+  .cmp-after{ background:var(--emerald-soft); border-color:#bfe8d9; }
+  .cmp-label{ display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:11.5px; font-weight:800; margin-bottom:5px; letter-spacing:.01em; }
+  .cmp-before .cmp-label{ color:#8a6a47; }
+  .cmp-after .cmp-label{ color:var(--emerald-dark); }
+  .cmp-text{ font-size:13px; line-height:1.62; white-space:pre-line; color:var(--ink-2); word-break:keep-all; overflow-wrap:anywhere; }
+  .cmp-before .cmp-text{ color:#5f6b7d; }
+  .len-tag{ font-weight:800; font-size:10.5px; color:var(--emerald-dark); background:#fff; border:1px solid #bfe8d9; padding:1px 7px; border-radius:999px; white-space:nowrap; }
+
+  .card-actions{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:13px; }
+  .btn{ appearance:none; border:1.5px solid transparent; border-radius:12px; padding:10px 18px; font:inherit; font-size:14px; font-weight:800; cursor:pointer; transition:all .15s; }
+  .btn:active:not(:disabled){ transform:scale(.98); }
+  .btn-approve{ background:var(--emerald); color:#fff; box-shadow:0 6px 14px rgba(15,157,120,.25); }
+  .btn-approve:hover:not(:disabled){ background:var(--emerald-dark); }
+  .btn-hold{ background:#fff; color:var(--ink-2); border-color:#d5d0c4; }
+  .btn-hold:hover:not(:disabled){ background:#f6f4ef; }
+  .btn:disabled{ opacity:.38; cursor:not-allowed; box-shadow:none; }
+  .btn-link{ appearance:none; background:none; border:none; font:inherit; font-size:12.5px; font-weight:800; color:var(--emerald-dark); cursor:pointer; padding:8px 4px; text-decoration:underline; text-underline-offset:3px; }
+  .action-hint{ font-size:11.5px; color:#8a92a3; margin-left:auto; }
+
+  .comment-box{ margin-top:12px; border-top:1px dashed var(--line); padding-top:11px; }
+  .comment-list{ list-style:none; margin:0 0 9px; padding:0; display:flex; flex-direction:column; gap:7px; }
+  .comment{ display:flex; gap:7px; align-items:flex-start; background:#faf8f4; border:1px solid #eee9df; border-radius:11px; padding:8px 10px; }
+  .comment-ico{ font-size:13px; margin-top:1px; }
+  .comment-body{ min-width:0; }
+  .comment-text{ font-size:13px; color:var(--ink-2); word-break:break-word; }
+  .comment-time{ font-size:10.5px; color:#98a0ae; margin-top:2px; font-variant-numeric:tabular-nums; }
+  .comment-form{ display:flex; gap:7px; }
+  .comment-input{ flex:1; min-width:0; border:1.5px solid #ddd8cc; border-radius:11px; padding:10px 12px; font:inherit; font-size:13.5px; background:#fff; color:var(--ink); outline:none; transition:border-color .15s, box-shadow .15s; }
+  .comment-input:focus{ border-color:var(--emerald); box-shadow:0 0 0 3px rgba(15,157,120,.12); }
+  .comment-input::placeholder{ color:#a3a9b5; }
+  .btn-send{ background:var(--navy); color:#fff; padding:10px 16px; font-size:13.5px; border-radius:11px; }
+  .btn-send:hover{ background:#1b3159; }
+
+  /* ── Log ── */
+  .log-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; }
+  .log-item{ display:flex; gap:10px; align-items:flex-start; padding:13px 4px; border-bottom:1px dashed var(--line); }
+  .log-item:last-child{ border-bottom:none; }
+  .log-ico{ width:34px; height:34px; border-radius:11px; background:#f2efe8; display:flex; align-items:center; justify-content:center; font-size:15px; flex:0 0 auto; }
+  .lg-approved .log-ico{ background:var(--emerald-soft); }
+  .lg-held .log-ico{ background:#eef0f3; }
+  .lg-comment .log-ico{ background:#eef3fb; }
+  .lg-revert .log-ico{ background:#fff1e3; }
+  .log-main{ flex:1; min-width:0; }
+  .log-text{ font-size:13.5px; color:var(--ink-2); word-break:break-word; }
+  .log-title{ color:var(--navy); }
+  .log-time{ font-size:11px; color:#98a0ae; margin-top:2px; font-variant-numeric:tabular-nums; }
+  .btn-revert{ flex:0 0 auto; appearance:none; background:#fff; border:1.5px solid #d5d0c4; border-radius:10px; padding:7px 11px; font:inherit; font-size:12px; font-weight:800; color:var(--ink-2); cursor:pointer; transition:all .15s; white-space:nowrap; }
+  .btn-revert:hover{ border-color:var(--orange); color:var(--orange); background:#fff8f0; }
+  .log-empty{ text-align:center; color:var(--muted); font-size:13.5px; padding:28px 10px; }
+  .log-empty-ico{ font-size:28px; margin-bottom:6px; }
+  .btn-ghost{ appearance:none; background:#fff; border:1.5px solid #d5d0c4; border-radius:12px; padding:9px 15px; font:inherit; font-size:13px; font-weight:800; color:var(--ink-2); cursor:pointer; }
+  .btn-ghost:hover{ background:#f6f4ef; }
+
+  /* ── Pricing ── */
+  .plan-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:14px; }
+  .plan-card{ text-align:left; font:inherit; color:inherit; cursor:pointer; background:var(--surface); border:2px solid var(--line); border-radius:20px; padding:18px 16px 15px; box-shadow:var(--shadow); transition:all .16s; display:flex; flex-direction:column; gap:6px; }
+  .plan-card:hover{ border-color:#c9c3b5; transform:translateY(-2px); }
+  .plan-card.selected{ border-color:var(--emerald); box-shadow:0 10px 24px rgba(15,157,120,.16); background:linear-gradient(180deg,#ffffff 60%, #f1faf7); }
+  .plan-card:focus-visible{ outline:3px solid rgba(15,157,120,.35); outline-offset:2px; }
+  .plan-top{ display:flex; align-items:center; justify-content:space-between; }
+  .plan-name{ font-size:15px; font-weight:800; color:var(--navy); }
+  .plan-sel{ font-size:11px; font-weight:800; color:#fff; background:var(--emerald); border-radius:999px; padding:2px 9px; }
+  .plan-price{ font-size:26px; font-weight:800; letter-spacing:-0.03em; color:var(--navy); line-height:1.15; }
+  .plan-tag{ font-size:12px; color:var(--muted); font-weight:800; }
+  .plan-feats{ margin:6px 0 4px; display:flex; flex-direction:column; gap:3px; font-size:12.5px; color:var(--ink-2); }
+  .plan-feat::before{ content:"✓ "; color:var(--emerald); font-weight:800; }
+  .plan-foot{ margin-top:auto; padding-top:9px; border-top:1px dashed var(--line); font-size:12px; color:var(--muted); }
+  .plan-foot b{ color:var(--navy); }
+
+  .sim-panel{ padding:20px; }
+  .sim-controls{ display:grid; grid-template-columns:1.25fr 1fr; gap:18px; margin-bottom:14px; }
+  .sim-label{ font-size:12.5px; font-weight:800; color:var(--ink-2); margin-bottom:7px; }
+  .sim-hint{ font-weight:600; color:#98a0ae; }
+  .range-row{ display:flex; align-items:center; gap:12px; }
+  #needRange{ flex:1; min-width:0; accent-color:var(--emerald); height:28px; cursor:pointer; }
+  .sim-need{ font-size:22px; font-weight:800; color:var(--navy); min-width:74px; text-align:right; font-variant-numeric:tabular-nums; letter-spacing:-0.02em; }
+  .sim-presets{ display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; }
+  .pill-btn{ appearance:none; border:1.5px solid #d5d0c4; background:#fff; border-radius:999px; padding:5px 12px; font:inherit; font-size:12px; font-weight:800; color:var(--ink-2); cursor:pointer; }
+  .pill-btn:hover{ border-color:var(--emerald); }
+  .pill-btn.on{ background:var(--emerald-soft); border-color:var(--emerald); color:var(--emerald-dark); }
+  .plan-chips{ display:flex; gap:7px; flex-wrap:wrap; }
+  .chip-btn{ appearance:none; border:1.5px solid #d5d0c4; background:#fff; border-radius:11px; padding:8px 14px; font:inherit; font-size:13px; font-weight:800; color:var(--ink-2); cursor:pointer; }
+  .chip-btn.on{ background:var(--navy); border-color:var(--navy); color:#fff; }
+  .sim-banner{ border-radius:15px; padding:13px 16px; margin-bottom:12px; border:1.5px solid var(--line); background:var(--surface); transition:all .2s; }
+  .sim-banner.hl{ background:linear-gradient(90deg,#e9f9f3,#fff7ea); border-color:#8fd9c1; box-shadow:0 8px 20px rgba(15,157,120,.14); }
+  .sim-banner.ok{ background:var(--emerald-soft); border-color:#bfe8d9; }
+  .sim-banner.warn{ background:#fff8ee; border-color:#f5ddbe; }
+  .sim-banner-main{ font-size:15.5px; font-weight:800; color:var(--navy); letter-spacing:-0.02em; }
+  .sim-banner.hl .sim-banner-main{ font-size:17.5px; color:var(--emerald-dark); }
+  .sim-banner-sub{ font-size:12.5px; color:var(--muted); margin-top:3px; }
+  .sim-results{ display:flex; flex-direction:column; gap:8px; margin-bottom:10px; }
+  .sim-row{ display:flex; align-items:center; gap:10px; border:1.5px solid var(--line); border-radius:13px; padding:11px 14px; background:var(--surface); flex-wrap:wrap; }
+  .sim-row.is-sel{ border-color:var(--navy); box-shadow:inset 0 0 0 1px var(--navy); }
+  .sim-row.is-best{ background:linear-gradient(90deg,#f1faf7,#fff); border-color:#8fd9c1; }
+  .sim-row.is-best.is-sel{ border-color:var(--emerald); box-shadow:inset 0 0 0 1px var(--emerald); }
+  .sim-row-name{ font-size:13.5px; font-weight:800; color:var(--navy); display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+  .sim-row-limit{ font-size:11px; color:var(--muted); font-weight:800; }
+  .tag{ font-size:10.5px; font-weight:800; border-radius:999px; padding:2px 8px; }
+  .tag-sel{ background:var(--navy); color:#fff; }
+  .tag-best{ background:var(--emerald); color:#fff; }
+  .tag-low{ background:#fff1e3; color:#b45309; border:1px solid #fcd9b6; }
+  .sim-row-calc{ flex:1; min-width:150px; font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .sim-row-total{ font-size:17px; font-weight:800; color:var(--navy); font-variant-numeric:tabular-nums; letter-spacing:-0.02em; margin-left:auto; }
+
+  .foot{ margin-top:22px; font-size:11.5px; color:#98a0ae; text-align:center; line-height:1.7; }
+
+  @media (max-width: 860px){
+    .kpi-grid{ grid-template-columns:1fr 1fr; }
+    .chart-grid{ grid-template-columns:1fr; }
+    .plan-grid{ grid-template-columns:1fr; }
+    .sim-controls{ grid-template-columns:1fr; gap:14px; }
+  }
+  @media (max-width: 640px){
+    .wrap{ padding:14px 13px 36px; }
+    .tabs{ grid-template-columns:1fr 1fr; gap:7px; margin-bottom:14px; }
+    .tab-btn{ padding:10px 6px; font-size:12.5px; }
+    h1{ font-size:20px; }
+    .brand-title{ font-size:17px; }
+    .kpi{ padding:13px 13px 12px; }
+    .kpi-val{ font-size:24px; }
+    .card{ padding:15px 14px; border-radius:16px; }
+    .card-title{ font-size:16px; }
+    .compare{ grid-template-columns:1fr; }
+    .panel{ padding:14px; }
+    .hero{ margin-bottom:10px; }
+    .action-hint{ margin-left:0; width:100%; }
+    .comment-input{ font-size:16px; }
+    .sim-panel{ padding:15px; }
+    .sim-row-total{ margin-left:0; width:100%; }
+    .sim-banner.hl .sim-banner-main{ font-size:15.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">우</div>
+      <div>
+        <div class="brand-title">우리 버전 Docca <span class="demo-badge">샘플 데모 · 우리동네우동 (1호 매장)</span></div>
+        <div class="brand-sub">매주 개선안 → 승인한 것만 발행 → 운영 일지에 기록</div>
+      </div>
+    </div>
+    <div class="save-state" id="saveState" aria-live="polite">✓ 자동 저장 · 이 브라우저에만</div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="운영실 탭">
+    <button type="button" class="tab-btn active" role="tab" data-tab="score" aria-selected="true" id="tab-score">📊 오늘 · 성적표</button>
+    <button type="button" class="tab-btn" role="tab" data-tab="plan" aria-selected="false" id="tab-plan">✅ 이번 주 개선안 <span class="tab-count" id="tabPendingCount">4</span></button>
+    <button type="button" class="tab-btn" role="tab" data-tab="log" aria-selected="false" id="tab-log">📝 운영 일지 · 되돌리기</button>
+    <button type="button" class="tab-btn" role="tab" data-tab="pricing" aria-selected="false" id="tab-pricing">💎 요금제 · 한도 계산기</button>
+  </nav>
+
+  <main>
+    <!-- ───────────── 1. 오늘 · 성적표 ───────────── -->
+    <section class="tab-panel active" id="panel-score" role="tabpanel" aria-labelledby="tab-score">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">2026년 12월 4주차 · 수요일</div>
+          <h1>우리동네우동 오늘의 운영 성적표</h1>
+          <p class="hero-sub">이번 주 개선안 4건 중 <b id="heroApproved">0</b>건 승인 · <b id="heroPending">4</b>건 승인 전 보류</p>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-head"><span class="kpi-label">플레이스 노출</span><span class="ex-badge">예시</span></div>
+          <div class="kpi-val">1,284<span class="kpi-unit">회</span></div>
+          <div class="kpi-sub">이번 주 · 지난주 대비 +14%</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-head"><span class="kpi-label">저장 · 길찾기</span><span class="ex-badge">예시</span></div>
+          <div class="kpi-val">37<span class="kpi-unit">건</span></div>
+          <div class="kpi-sub">이번 주 · 지난주 대비 +6</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-head"><span class="kpi-label">게시 완료</span><span class="ex-badge">예시</span></div>
+          <div class="kpi-val"><span id="kpiPublished">0</span><span class="kpi-unit">건</span></div>
+          <div class="kpi-sub">이번 주 승인분 (승인 버튼 누르면 반영)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-head"><span class="kpi-label">승인 대기</span><span class="ex-badge">예시</span></div>
+          <div class="kpi-val"><span id="kpiPending">4</span><span class="kpi-unit">건</span></div>
+          <div class="kpi-sub">무응답 시 발행 보류 · 기본 상태 ‘승인 전 보류’</div>
+        </div>
+      </div>
+      <p class="kpi-note">※ 플레이스 노출·저장·길찾기 수치는 화면 구성용 샘플(예시)이며 실제 측정값이 아닙니다. 게시 완료·승인 대기 숫자는 이 화면에서 누른 승인·보류가 실시간 반영됩니다.</p>
+
+      <div class="panel progress-panel">
+        <div class="panel-head">
+          <div class="panel-title">이번 달 콘텐츠 진행률 <span class="ex-badge">예시</span></div>
+          <div class="progress-meta"><b id="progCount">0 / 4건</b> · <span id="progPct">0%</span></div>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="이번 달 콘텐츠 진행률" id="progBar"><div class="progress-fill" id="progFill"></div></div>
+        <div class="progress-sub" id="progSub">아직 승인된 항목이 없어요. ‘이번 주 개선안’에서 승인·보류를 골라 주세요.</div>
+      </div>
+
+      <div class="chart-grid">
+        <div class="panel chart-panel">
+          <div class="panel-head">
+            <div class="panel-title">주간 플레이스 노출 <span class="ex-badge">예시</span></div>
+            <div class="panel-unit">단위: 회</div>
+          </div>
+          <div id="barChart" class="chart-box"></div>
+        </div>
+        <div class="panel chart-panel">
+          <div class="panel-head">
+            <div class="panel-title">주간 저장 · 길찾기 <span class="ex-badge">예시</span></div>
+            <div class="panel-unit">단위: 건</div>
+          </div>
+          <div id="lineChart" class="chart-box"></div>
+        </div>
+      </div>
+      <p class="foot-note">위 차트 수치는 모두 예시 데이터입니다 — 실제 네이버 플레이스 통계가 아닙니다.</p>
+    </section>
+
+    <!-- ───────────── 2. 이번 주 개선안 ───────────── -->
+    <section class="tab-panel" id="panel-plan" role="tabpanel" aria-labelledby="tab-plan">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">매주 월요일 제안 → 승인한 것만 발행</div>
+          <h1>이번 주 개선안 <span class="demo-badge">샘플 데모</span></h1>
+          <p class="hero-sub">카드마다 변경 전 / 후를 비교하고 <b>승인</b> 또는 <b>보류</b>를 골라 주세요. 수정 요청은 댓글로 남기면 됩니다.</p>
+        </div>
+      </div>
+
+      <div class="callout" role="note">
+        <span class="callout-ico" aria-hidden="true">🔒</span>
+        <div>
+          <b>승인하신 항목만 발행되며, 무응답 시 발행 보류됩니다.</b><br>
+          <span class="callout-sub">무응답 항목의 기본 상태는 ‘승인 전 보류’입니다. 금액·매장 시간·메뉴 등 민감한 변경이 걸린 카드에는 단건이어도 <span class="req-badge">승인 필수</span> 배지가 붙습니다. 승인·보류는 ‘운영 일지’ 탭에서 되돌릴 수 있어요.</span>
+        </div>
+      </div>
+
+      <div id="cards" class="cards"></div>
+    </section>
+
+    <!-- ───────────── 3. 운영 일지 · 되돌리기 ───────────── -->
+    <section class="tab-panel" id="panel-log" role="tabpanel" aria-labelledby="tab-log">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">자동 기록 · 최신순</div>
+          <h1>📝 운영 일지 · 되돌리기</h1>
+          <p class="hero-sub">승인·보류·댓글 이력이 최신순으로 자동으로 쌓입니다. 이 브라우저(localStorage)에만 저장돼요.</p>
+        </div>
+        <button type="button" class="btn btn-ghost" id="resetBtn">샘플 초기화</button>
+      </div>
+      <div class="panel">
+        <ol id="logList" class="log-list" aria-live="polite"></ol>
+      </div>
+    </section>
+
+    <!-- ───────────── 4. 요금제 · 한도 계산기 ───────────── -->
+    <section class="tab-panel" id="panel-pricing" role="tabpanel" aria-labelledby="tab-pricing">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">한도형 구독 사다리</div>
+          <h1>💎 요금제 · 한도 계산기 <span class="tmp-badge">[잠정 예시]</span></h1>
+          <p class="hero-sub">한도는 ‘완성 콘텐츠 건수’ 하나로 셉니다. 한도를 넘으면 건당 추가 요금이 붙어요.</p>
+        </div>
+      </div>
+
+      <div class="callout callout-tmp" role="note">
+        <span class="callout-ico" aria-hidden="true">🧪</span>
+        <div>
+          <b>[잠정 예시] 요금제·한도·건당 단가는 모두 잠정 예시입니다.</b><br>
+          <span class="callout-sub">실제 제작 시간과 원가를 재본 뒤 확정합니다. 맛보기 19,000원(4건) / 스탠다드 99,000원(12건) / 프리미엄 199,000원(24건) · 초과 건당 9,900원.</span>
+        </div>
+      </div>
+
+      <div class="plan-grid" id="planGrid" role="group" aria-label="요금제 선택"></div>
+
+      <div class="panel sim-panel">
+        <div class="panel-head">
+          <div class="panel-title">한도 계산기 <span class="tmp-badge">[잠정 예시]</span></div>
+          <div class="panel-unit">건수·요금제를 바꾸면 자동으로 다시 계산됩니다</div>
+        </div>
+
+        <div class="sim-controls">
+          <div>
+            <div class="sim-label" id="needLabel">이번 달 필요하다고 가정할 완성 콘텐츠 건수</div>
+            <div class="range-row">
+              <input type="range" id="needRange" min="1" max="40" step="1" value="12" aria-labelledby="needLabel">
+              <output class="sim-need" id="needOut" for="needRange">12건</output>
+            </div>
+            <div class="sim-presets">
+              <button type="button" class="pill-btn" data-need="4">4건</button>
+              <button type="button" class="pill-btn" data-need="8">8건</button>
+              <button type="button" class="pill-btn" data-need="12">12건</button>
+              <button type="button" class="pill-btn" data-need="22">22건</button>
+              <button type="button" class="pill-btn" data-need="24">24건</button>
+            </div>
+          </div>
+          <div>
+            <div class="sim-label">지금 내 요금제 <span class="sim-hint">(요금제 카드를 눌러도 바뀝니다)</span></div>
+            <div class="plan-chips" id="planChips"></div>
+          </div>
+        </div>
+
+        <div class="sim-banner" id="simBanner" aria-live="polite"></div>
+        <div class="sim-results" id="simResults"></div>
+        <p class="foot-note">계산 공식: 요금제 기본료 + (건수 − 기본 한도) × 9,900원 (한도 이내면 추가 0원). 숏폼 1편은 2건으로 계산합니다. — 모두 [잠정 예시]입니다.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    우리 버전 Docca 1단계 MVP · 샘플 데모 (1호 매장: 우리동네우동) · 배포 전 검수용 단일 HTML 파일<br>
+    모든 데이터는 이 브라우저에만 저장되며 외부로 전송되지 않습니다.
+  </footer>
+</div>
+
+<noscript>
+  <p style="max-width:1080px;margin:0 auto;padding:0 20px 30px;color:#b45309;">이 샘플 데모는 자바스크립트가 켜져 있어야 승인·보류·댓글·되돌리기·계산기가 동작합니다.</p>
+</noscript>
+
+<script>
+(function(){
+  'use strict';
+
+  const STORAGE_KEY = 'our-docca-mvp-v1';
+  const OVERAGE = 9900;
+
+  /* ── 개선안 카드 데이터 (샘플) ── */
+  const CARDS = [
+    {
+      id: 'c1',
+      no: '①',
+      tag: '🎬 쇼츠 · 릴스',
+      sensitive: false,
+      title: '「키츠네 유부우동」 EP01·04·05 업로드 제안',
+      desc: '완성본 3편(32~39초)을 이번 주 고정 슬롯에 올리는 안. 금액·매장 시간 문구는 뺀 최종본이고, TTS는 “여섯 평”으로 다듬은 상태입니다.',
+      before: '완성본 3편이 파일로만 보관 중 · 올릴 채널과 시각 미정 · EP02·03은 제작 일정 미정',
+      after: 'EP01·04·05를 고정 슬롯(오전 7:00 / 오후 4:00)에 순서대로 예약 업로드.\n캡션 끝에 「수유시장 6평 · 우리동네우동」만 남기고 AI 사용 고지 ON.\nEP02·03은 제작 확정 후 추가 예정.'
+    },
+    {
+      id: 'c2',
+      no: '②',
+      tag: '💬 스레드',
+      sensitive: false,
+      title: '스레드 호기심 글감 2건',
+      desc: '3~5줄 궁금증 + 마지막 질문 형식의 짧은 글 2건. 답은 댓글로 이어지게 합니다.',
+      before: '스레드 최근 공개 글 12/17 이후 새 글 없음 · 글감만 메모된 상태',
+      after: '글감 A — 「유부우동, 왜 ‘키츠네(여우)’라고 부를까요?」\n옛이야기 속 여우는 튀긴 두부를 좋아했다고 합니다. 그래서 유부를 얹은 우동에 여우 이름이 붙었고, 1890년대 오사카에서 널리 퍼졌습니다. 우리동네우동도 유부를 올린 우동을 ‘키츠네’라고 부릅니다. 여러분은 여우가 좋아하는 음식, 뭐라고 생각하세요?\n\n글감 B — 「6평 우동집 리뷰에 ‘혼밥하기 좋아요’가 유독 많이 붙습니다」\n좁은 가게라 혼자 와도 어색하지 않게, 손님과 사장님의 거리가 가깝기 때문일지도요. 점심 혼밥, 보통 뭐 드세요?\n\n→ 둘 다 오전 7:00 슬롯 게시 · 실사 유부우동 사진 1장 첨부'
+    },
+    {
+      id: 'c3',
+      no: '③',
+      tag: '📍 스마트플레이스',
+      sensitive: true,
+      title: '스마트플레이스 300자 소개글 개선안',
+      desc: '첫 문장에 동네·업종·대표 메뉴를 앞세운 300자 이내 개선안. 금액·매장 시간 문구는 쓰지 않습니다.',
+      before: '[예시] 수유시장 6평 우동집입니다. 유부우동(키츠네)·새우튀김우동·야채튀김우동·마제소바를 팝니다. 혼밥하기 좋은 자리가 있고 포장도 됩니다. 편하게 들러 주세요.',
+      after: '수유시장 안 6평 우동집, 우리동네우동입니다. 유부우동(키츠네)·새우튀김우동·야채튀김우동·마제소바를 냅니다. 유부를 얹은 우동은 ‘키츠네 우동’이라고도 불립니다. 혼밥하기 좋다는 리뷰가 많고 포장 주문도 됩니다. [예시] 리뷰 150건에 별점 4.90(12/23 기준), 가장 많이 나온 말은 ‘음식이 맛있어요’입니다. 수유시장 다이소 2호점 입구 바로 옆, 6평의 작은 가게입니다. 오늘 한 그릇, 편하게 들러 주세요.'
+    },
+    {
+      id: 'c4',
+      no: '④',
+      tag: '🎥 매장 화면 · 릴스',
+      sensitive: false,
+      title: '매장 유리창 17.8초 실사 무한 루프 활용안',
+      desc: '직접 촬영한 면발 리프트업 컷으로 만든 17.8초 무음 루프를 매장 유리창과 온라인에 함께 쓰는 안.',
+      before: '17.8초 무한 루프 완성(자막본·클린본) · 재생할 곳과 순서 미정 · 유리창 크기 실측 전',
+      after: '매장 유리창에는 클린본(무자막)을 세로로 반복 재생, 온라인(릴스·네이버 클립)에는 자막본을 게시.\n유리창 실측이 나오면 3D 쇼윈도 포스터와 나란히 배치.\n17.8초 무음 루프라 매장 소리와 겹치지 않습니다.'
+    }
+  ];
+
+  /* ── 요금제 데이터 (잠정 예시) ── */
+  const PLANS = [
+    { id:'taste',    name:'맛보기',   price:19000,  limit:4,  tagline:'1회 체험·진단', features:['완성 콘텐츠 월 4건','1회 체험·진단 성격','수정 1회 포함'] },
+    { id:'standard', name:'스탠다드', price:99000,  limit:12, tagline:'매주 승인 루프', features:['완성 콘텐츠 월 12건','매주 전/후 비교 승인','월간 운영 보고서'] },
+    { id:'premium',  name:'프리미엄', price:199000, limit:24, tagline:'통합 운영', features:['완성 콘텐츠 월 24건','매주 개선 제안 + 월간 보고서','우선 제작'] }
+  ];
+
+  const STATUS_LABEL = { pending:'승인 전 보류', approved:'승인됨', held:'보류됨' };
+  const LOG_META = {
+    approved: { ico:'✅' },
+    held:     { ico:'⏸' },
+    comment:  { ico:'💬' },
+    revert:   { ico:'↩️' }
+  };
+
+  let state;
+  let drafts = {};
+  let saveTimer = null;
+
+  /* ── helpers ── */
+  function uid(){ return 'id' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+  function pad2(n){ return String(n).padStart(2, '0'); }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(m){
+      return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[m];
+    });
+  }
+  function won(n){ return Number(n).toLocaleString('ko-KR') + '원'; }
+  function fmtStamp(ts){
+    const d = new Date(ts);
+    return d.getFullYear() + '.' + pad2(d.getMonth()+1) + '.' + pad2(d.getDate()) + ' ' +
+           pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+  }
+  function withParticle(name, a, b){
+    const code = name.charCodeAt(name.length - 1) - 0xAC00;
+    const hasBatchim = code >= 0 && code <= 11171 && (code % 28) > 0;
+    return name + (hasBatchim ? b : a);
+  }
+  function planById(id){ return PLANS.filter(function(p){ return p.id === id; })[0] || PLANS[0]; }
+  function planCost(p, n){ return p.price + Math.max(0, n - p.limit) * OVERAGE; }
+  function cardById(id){ return CARDS.filter(function(c){ return c.id === id; })[0]; }
+
+  /* ── state ── */
+  function freshState(){
+    return {
+      tab: 'score',
+      status: { c1:'pending', c2:'pending', c3:'pending', c4:'pending' },
+      comments: { c1:[], c2:[], c3:[], c4:[] },
+      log: [],
+      sim: { plan: 'taste', need: 12 }
+    };
+  }
+  function load(){
+    state = freshState();
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const s = JSON.parse(raw);
+      if (!s || typeof s !== 'object') return;
+      const base = freshState();
+      state.tab = (typeof s.tab === 'string') ? s.tab : base.tab;
+      CARDS.forEach(function(c){
+        state.status[c.id] = (s.status && (s.status[c.id] === 'approved' || s.status[c.id] === 'held')) ? s.status[c.id] : 'pending';
+        state.comments[c.id] = (s.comments && Array.isArray(s.comments[c.id])) ? s.comments[c.id] : [];
+      });
+      state.log = Array.isArray(s.log) ? s.log : [];
+      if (s.sim && PLANS.some(function(p){ return p.id === s.sim.plan; })) {
+        state.sim.plan = s.sim.plan;
+      }
+      const need = parseInt(s.sim && s.sim.need, 10);
+      state.sim.need = Math.min(40, Math.max(1, isNaN(need) ? 12 : need));
+    } catch (e) {
+      state = freshState();
+    }
+  }
+  function flashSaved(){
+    const el = document.getElementById('saveState');
+    if (!el) return;
+    el.textContent = '✓ 저장됨';
+    el.classList.add('flash');
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function(){
+      el.classList.remove('flash');
+      el.textContent = '✓ 자동 저장 · 이 브라우저에만';
+    }, 1100);
+  }
+  function save(quiet){
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (!quiet) flashSaved();
+    } catch (e) { /* 저장 불가 환경에서도 화면은 동작 */ }
+  }
+
+  /* ── charts (SVG 직접 렌더) ── */
+  function buildBarChart(){
+    const data = [
+      { label:'12월 1주', v:940 },
+      { label:'12월 2주', v:1020 },
+      { label:'12월 3주', v:1130 },
+      { label:'12월 4주', v:1284 }
+    ];
+    const W=340, H=200, L=36, R=10, T=26, B=32;
+    const pw=W-L-R, ph=H-T-B, base=T+ph, max=1400;
+    const slot=pw/data.length, bw=38;
+    let parts=[];
+    [0,700,1400].forEach(function(g){
+      const y = base - (g/max)*ph;
+      parts.push('<line x1="'+L+'" y1="'+y.toFixed(1)+'" x2="'+(W-R)+'" y2="'+y.toFixed(1)+'" stroke="'+(g===0?'#d9d4c8':'#ece8df')+'" stroke-width="1"/>');
+      parts.push('<text x="'+(L-6)+'" y="'+(y+4).toFixed(1)+'" text-anchor="end" font-size="10" fill="#8a92a3">'+(g===0?'0':g.toLocaleString('ko-KR'))+'</text>');
+    });
+    data.forEach(function(d,i){
+      const cx = L + slot*i + slot/2;
+      const h = (d.v/max)*ph;
+      const y = base - h;
+      const color = i===data.length-1 ? '#0f9d78' : '#a7dccb';
+      parts.push('<rect x="'+(cx-bw/2).toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+bw+'" height="'+h.toFixed(1)+'" rx="7" fill="'+color+'"/>');
+      parts.push('<text x="'+cx.toFixed(1)+'" y="'+(y-7).toFixed(1)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#14213d">'+d.v.toLocaleString('ko-KR')+'</text>');
+      parts.push('<text x="'+cx.toFixed(1)+'" y="'+(H-10)+'" text-anchor="middle" font-size="10.5" fill="#6b7280">'+d.label+'</text>');
+    });
+    return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="주간 플레이스 노출 막대그래프 (예시)">'+parts.join('')+'</svg>';
+  }
+
+  function buildLineChart(){
+    const data = [
+      { label:'12월 1주', v:24 },
+      { label:'12월 2주', v:27 },
+      { label:'12월 3주', v:31 },
+      { label:'12월 4주', v:37 }
+    ];
+    const W=340, H=200, L=36, R=14, T=26, B=32;
+    const pw=W-L-R, ph=H-T-B, base=T+ph, min=20, max=40;
+    const slot=pw/data.length;
+    const pts = data.map(function(d,i){
+      return { x: L + slot*i + slot/2, y: base - ((d.v-min)/(max-min))*ph, v:d.v, label:d.label };
+    });
+    let parts=[];
+    [20,30,40].forEach(function(g){
+      const y = base - ((g-min)/(max-min))*ph;
+      parts.push('<line x1="'+L+'" y1="'+y.toFixed(1)+'" x2="'+(W-R)+'" y2="'+y.toFixed(1)+'" stroke="'+(g===min?'#d9d4c8':'#ece8df')+'" stroke-width="1"/>');
+      parts.push('<text x="'+(L-6)+'" y="'+(y+4).toFixed(1)+'" text-anchor="end" font-size="10" fill="#8a92a3">'+g+'</text>');
+    });
+    const linePath = pts.map(function(p,i){ return (i===0?'M':'L') + p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' ');
+    const areaPath = linePath + ' L' + pts[pts.length-1].x.toFixed(1) + ',' + base + ' L' + pts[0].x.toFixed(1) + ',' + base + ' Z';
+    parts.push('<path d="'+areaPath+'" fill="#f07a1f" opacity="0.10"/>');
+    parts.push('<path d="'+linePath+'" fill="none" stroke="#f07a1f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>');
+    pts.forEach(function(p){
+      parts.push('<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="4.5" fill="#fff" stroke="#f07a1f" stroke-width="2.5"/>');
+      parts.push('<text x="'+p.x.toFixed(1)+'" y="'+(p.y-11).toFixed(1)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#14213d">'+p.v+'</text>');
+      parts.push('<text x="'+p.x.toFixed(1)+'" y="'+(H-10)+'" text-anchor="middle" font-size="10.5" fill="#6b7280">'+p.label+'</text>');
+    });
+    return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="주간 저장·길찾기 선그래프 (예시)">'+parts.join('')+'</svg>';
+  }
+
+  /* ── render: 성적표 ── */
+  function counts(){
+    const st = CARDS.map(function(c){ return state.status[c.id] || 'pending'; });
+    return {
+      approved: st.filter(function(s){ return s === 'approved'; }).length,
+      pending:  st.filter(function(s){ return s === 'pending'; }).length,
+      held:     st.filter(function(s){ return s === 'held'; }).length
+    };
+  }
+
+  function renderScore(){
+    const c = counts();
+    document.getElementById('kpiPublished').textContent = c.approved;
+    document.getElementById('kpiPending').textContent = c.pending;
+    document.getElementById('heroApproved').textContent = c.approved;
+    document.getElementById('heroPending').textContent = c.pending;
+
+    const pct = Math.round(c.approved / CARDS.length * 100);
+    document.getElementById('progCount').textContent = c.approved + ' / ' + CARDS.length + '건';
+    document.getElementById('progPct').textContent = pct + '%';
+    document.getElementById('progFill').style.width = pct + '%';
+    document.getElementById('progBar').setAttribute('aria-valuenow', String(pct));
+    let sub;
+    if (c.approved === CARDS.length) {
+      sub = '이번 주 개선안 4건 모두 승인 — 발행 대기열에 들어갔어요!';
+    } else if (c.approved === 0 && c.pending === CARDS.length) {
+      sub = '아직 승인된 항목이 없어요. ‘이번 주 개선안’에서 승인·보류를 골라 주세요. (기준: 이번 주 개선안 4건)';
+    } else {
+      sub = '승인 ' + c.approved + '건 · 승인 전 보류 ' + c.pending + '건 · 보류 ' + c.held + '건 (기준: 이번 주 개선안 4건)';
+    }
+    document.getElementById('progSub').textContent = sub;
+
+    const tabCount = document.getElementById('tabPendingCount');
+    if (tabCount) {
+      tabCount.textContent = String(c.pending);
+      tabCount.style.display = c.pending > 0 ? 'inline-flex' : 'none';
+    }
+  }
+
+  /* ── render: 개선안 카드 ── */
+  function renderCards(){
+    const wrap = document.getElementById('cards');
+    if (!wrap) return;
+    wrap.innerHTML = CARDS.map(function(c){
+      const st = state.status[c.id] || 'pending';
+      const decided = st !== 'pending';
+      const cmts = state.comments[c.id] || [];
+      const draft = drafts[c.id] || '';
+      const pillCls = st === 'approved' ? 'st-approved' : (st === 'held' ? 'st-held' : 'st-pending');
+      const pillTxt = st === 'approved' ? '✓ 승인됨' : (st === 'held' ? '⏸ 보류됨' : '승인 전 보류');
+      const afterLen = (c.id === 'c3') ? ' <span class="len-tag">' + Array.from(c.after).length + '자 / 300자 이내</span>' : '';
+
+      const cmtHtml = cmts.length ? ('<ul class="comment-list">' + cmts.map(function(m){
+        return '<li class="comment"><span class="comment-ico" aria-hidden="true">💬</span><div class="comment-body">' +
+               '<div class="comment-text">' + esc(m.text) + '</div>' +
+               '<div class="comment-time">' + fmtStamp(m.ts) + '</div></div></li>';
+      }).join('') + '</ul>') : '';
+
+      return [
+        '<article class="card ' + (decided ? 'is-decided' : '') + '" data-card="' + c.id + '" id="card-' + c.id + '">',
+          '<div class="card-top">',
+            '<div class="chips">',
+              '<span class="chip">' + c.tag + '</span>',
+              c.sensitive ? '<span class="req-badge" title="금액·매장 시간·메뉴 등 민감한 변경은 단건이어도 반드시 승인해야 발행됩니다.">승인 필수</span>' : '',
+            '</div>',
+            '<span class="status-pill ' + pillCls + '" data-status="' + st + '">' + pillTxt + '</span>',
+          '</div>',
+          '<h2 class="card-title">' + c.no + ' ' + esc(c.title) + '</h2>',
+          '<p class="card-desc">' + esc(c.desc) + '</p>',
+          '<div class="compare">',
+            '<div class="cmp cmp-before">',
+              '<div class="cmp-label"><span>변경 전</span></div>',
+              '<div class="cmp-text">' + esc(c.before) + '</div>',
+            '</div>',
+            '<div class="cmp cmp-after">',
+              '<div class="cmp-label"><span>변경 후</span>' + afterLen + '</div>',
+              '<div class="cmp-text">' + esc(c.after) + '</div>',
+            '</div>',
+          '</div>',
+          '<div class="card-actions">',
+            '<button type="button" class="btn btn-approve" data-act="approve" data-id="' + c.id + '"' + (decided ? ' disabled' : '') + '>✓ 승인</button>',
+            '<button type="button" class="btn btn-hold" data-act="hold" data-id="' + c.id + '"' + (decided ? ' disabled' : '') + '>⏸ 보류</button>',
+            decided
+              ? '<button type="button" class="btn-link" data-act="golog">운영 일지에서 되돌리기 →</button>'
+              : '<span class="action-hint">무응답 시 발행 보류 · 승인해야 발행됩니다</span>',
+          '</div>',
+          '<div class="comment-box">',
+            cmtHtml,
+            '<form class="comment-form" data-form="' + c.id + '">',
+              '<input type="text" class="comment-input" data-input="' + c.id + '" maxlength="200" placeholder="수정 요청을 적고 Enter · 예) 첫 문장에 ‘수유시장’을 넣어 주세요" value="' + esc(draft) + '" aria-label="' + esc(c.title) + ' 수정 요청 댓글">',
+              '<button type="submit" class="btn btn-send">전송</button>',
+            '</form>',
+          '</div>',
+        '</article>'
+      ].join('');
+    }).join('');
+  }
+
+  /* ── render: 운영 일지 ── */
+  function logText(e){
+    const t = '<b class="log-title">「' + esc(e.cardTitle || '') + '」</b> ';
+    switch (e.type) {
+      case 'approved': return t + '승인 — 발행 대기열에 들어갔어요.';
+      case 'held':     return t + '보류 — 이번 주에는 발행하지 않습니다.';
+      case 'comment':  return t + '수정 요청 — “' + esc(e.text) + '”';
+      case 'revert':   return t + '되돌리기 — 상태를 ‘승인 전 보류’(승인 대기)로 되돌렸어요.';
+      default:         return esc(e.text || '');
+    }
+  }
+
+  function renderLog(){
+    const el = document.getElementById('logList');
+    if (!el) return;
+    if (!state.log.length) {
+      el.innerHTML = '<li class="log-empty"><div class="log-empty-ico" aria-hidden="true">🗒️</div><div>아직 기록이 없어요.<br>‘이번 주 개선안’에서 <b>승인</b>·<b>보류</b>를 누르거나 <b>수정 요청 댓글</b>을 남기면, 여기에 최신순으로 자동 기록됩니다.</div></li>';
+      return;
+    }
+    el.innerHTML = state.log.slice().reverse().map(function(e){
+      const meta = LOG_META[e.type] || { ico:'•' };
+      let revertBtn = '';
+      if ((e.type === 'approved' || e.type === 'held') && state.status[e.cardId] === e.type) {
+        revertBtn = '<button type="button" class="btn-revert" data-revert="' + esc(e.id) + '" aria-label="' + esc(e.cardTitle) + ' 되돌리기">↩ 되돌리기</button>';
+      }
+      return '<li class="log-item lg-' + esc(e.type) + '">' +
+               '<div class="log-ico" aria-hidden="true">' + meta.ico + '</div>' +
+               '<div class="log-main">' +
+                 '<div class="log-text">' + logText(e) + '</div>' +
+                 '<div class="log-time">' + fmtStamp(e.ts) + '</div>' +
+               '</div>' +
+               revertBtn +
+             '</li>';
+    }).join('');
+  }
+
+  /* ── actions ── */
+  function decide(cardId, decision){
+    const c = cardById(cardId);
+    if (!c) return;
+    if (state.status[cardId] !== 'pending') return;
+    state.status[cardId] = decision;
+    state.log.push({ id: uid(), type: decision, cardId: cardId, cardTitle: c.title, ts: Date.now() });
+    save();
+    renderAll();
+  }
+
+  function revert(entryId){
+    const e = state.log.filter(function(x){ return x.id === entryId; })[0];
+    if (!e) return;
+    if (e.type !== 'approved' && e.type !== 'held') return;
+    if (state.status[e.cardId] !== e.type) return;
+    state.status[e.cardId] = 'pending';
+    state.log.push({ id: uid(), type: 'revert', cardId: e.cardId, cardTitle: e.cardTitle, ts: Date.now(), from: e.type });
+    save();
+    renderAll();
+  }
+
+  function addComment(cardId, text){
+    const t = String(text == null ? '' : text).trim();
+    if (!t) return;
+    const c = cardById(cardId);
+    if (!c) return;
+    const now = Date.now();
+    const val = t.slice(0, 200);
+    if (!state.comments[cardId]) state.comments[cardId] = [];
+    state.comments[cardId].push({ id: uid(), text: val, ts: now });
+    state.log.push({ id: uid(), type: 'comment', cardId: cardId, cardTitle: c.title, text: val, ts: now });
+    drafts[cardId] = '';
+    save();
+    renderAll();
+  }
+
+  /* ── render: 요금제 · 한도 계산기 ── */
+  function evaluateSim(n){
+    const rows = PLANS.map(function(p){
+      return { plan: p, total: planCost(p, n), over: Math.max(0, n - p.limit) };
+    });
+    const minTotal = Math.min.apply(null, rows.map(function(r){ return r.total; }));
+    const near = rows.filter(function(r){ return r.total <= minTotal + 5000; });
+    const rec = near.slice().sort(function(a, b){ return b.plan.limit - a.plan.limit; })[0];
+    return { rows: rows, minTotal: minTotal, rec: rec };
+  }
+
+  function bannerFor(n, selId, ev){
+    const sel = ev.rows.filter(function(r){ return r.plan.id === selId; })[0];
+    const rec = ev.rec;
+    if (sel.plan.id === rec.plan.id) {
+      return {
+        tone: 'ok',
+        main: '지금 선택한 ' + withParticle(rec.plan.name, '가', '이') + ' 이 건수에 딱 맞아요.',
+        sub: n + '건 기준 총 ' + won(sel.total) + (sel.over > 0 ? ' (초과 ' + sel.over + '건 포함)' : ' (기본 한도 이내)')
+      };
+    }
+    const recHigher = rec.plan.limit > sel.plan.limit;
+    const diff = rec.total - sel.total;
+    if (recHigher && diff >= 0) {
+      return {
+        tone: 'hl',
+        main: '💡 단 ' + won(diff) + ' 차이로 ' + withParticle(rec.plan.name, '가', '이') + ' 유리해요!',
+        sub: '같은 ' + n + '건 기준 · ' + rec.plan.name + ' ' + won(rec.total) + ' vs ' + sel.plan.name + ' ' + won(sel.total) +
+             ' · ' + rec.plan.features.slice(1).join(' · ') + ' 포함'
+      };
+    }
+    if (recHigher && diff < 0) {
+      return {
+        tone: 'hl',
+        main: '💡 ' + withParticle(rec.plan.name, '가', '이') + ' ' + won(-diff) + ' 더 저렴하고 혜택도 더 많아요!',
+        sub: '같은 ' + n + '건 기준 · ' + rec.plan.name + ' ' + won(rec.total) + ' vs ' + sel.plan.name + ' ' + won(sel.total) +
+             ' · ' + rec.plan.features.slice(1).join(' · ') + ' 포함'
+      };
+    }
+    const saveAmt = sel.total - rec.total;
+    return {
+      tone: 'warn',
+      main: '이 건수에는 ' + withParticle(rec.plan.name, '가', '이') + ' 더 경제적이에요.',
+      sub: rec.plan.name + ' ' + won(rec.total) + ' 선택 시 ' + won(saveAmt) + ' 아낄 수 있어요. (' + sel.plan.name + ' ' + won(sel.total) + ')'
+    };
+  }
+
+  function renderPricing(){
+    const n = state.sim.need;
+    const selId = state.sim.plan;
+    const ev = evaluateSim(n);
+    const rows = ev.rows;
+    const rec = ev.rec;
+
+    /* 요금제 카드 */
+    const grid = document.getElementById('planGrid');
+    if (grid) {
+      grid.innerHTML = PLANS.map(function(p){
+        const selected = p.id === selId;
+        const r = rows.filter(function(x){ return x.plan.id === p.id; })[0];
+        return '<div class="plan-card ' + (selected ? 'selected' : '') + '" role="button" tabindex="0" data-plan="' + p.id + '" aria-pressed="' + (selected ? 'true' : 'false') + '">' +
+                 '<div class="plan-top"><span class="plan-name">' + p.name + '</span>' + (selected ? '<span class="plan-sel">선택됨</span>' : '') + '</div>' +
+                 '<div class="plan-price">' + won(p.price) + '</div>' +
+                 '<div class="plan-tag">' + p.tagline + ' · 월 ' + p.limit + '건 포함</div>' +
+                 '<div class="plan-feats">' + p.features.map(function(f){ return '<span class="plan-feat">' + f + '</span>'; }).join('') + '</div>' +
+                 '<div class="plan-foot">' + n + '건 필요 시 <b>' + won(r.total) + '</b>' + (r.over > 0 ? ' · 초과 ' + r.over + '건' : '') + '</div>' +
+               '</div>';
+      }).join('');
+    }
+
+    /* 요금제 칩 */
+    const chips = document.getElementById('planChips');
+    if (chips) {
+      chips.innerHTML = PLANS.map(function(p){
+        return '<button type="button" class="chip-btn ' + (p.id === selId ? 'on' : '') + '" data-plan="' + p.id + '" aria-pressed="' + (p.id === selId ? 'true' : 'false') + '">' + p.name + '</button>';
+      }).join('');
+    }
+
+    /* 슬라이더 */
+    const range = document.getElementById('needRange');
+    if (range && String(range.value) !== String(n)) range.value = String(n);
+    const out = document.getElementById('needOut');
+    if (out) out.textContent = n + '건';
+    document.querySelectorAll('.pill-btn').forEach(function(b){
+      b.classList.toggle('on', Number(b.dataset.need) === n);
+    });
+
+    /* 하이라이트 배너 */
+    const banner = document.getElementById('simBanner');
+    if (banner) {
+      const b = bannerFor(n, selId, ev);
+      banner.className = 'sim-banner ' + b.tone;
+      banner.innerHTML = '<div class="sim-banner-main">' + b.main + '</div><div class="sim-banner-sub">' + b.sub + '</div>';
+    }
+
+    /* 결과 행 */
+    const results = document.getElementById('simResults');
+    if (results) {
+      results.innerHTML = rows.map(function(r){
+        const sel = r.plan.id === selId;
+        const best = r.plan.id === rec.plan.id;
+        const lowest = r.total === ev.minTotal;
+        const breakdown = r.over > 0
+          ? '기본 ' + won(r.plan.price) + ' + 초과 ' + r.over + '건 × ' + won(OVERAGE)
+          : '기본 ' + won(r.plan.price) + ' (한도 ' + r.plan.limit + '건 이내)';
+        return '<div class="sim-row ' + (sel ? 'is-sel ' : '') + (best ? 'is-best' : '') + '">' +
+                 '<div class="sim-row-name"><span>' + r.plan.name + '</span><span class="sim-row-limit">월 ' + r.plan.limit + '건</span>' +
+                   (sel ? '<span class="tag tag-sel">내 선택</span>' : '') +
+                   (best ? '<span class="tag tag-best">추천</span>' : (lowest ? '<span class="tag tag-low">계산상 최저가</span>' : '')) +
+                 '</div>' +
+                 '<div class="sim-row-calc">' + breakdown + '</div>' +
+                 '<div class="sim-row-total">' + won(r.total) + '</div>' +
+               '</div>';
+      }).join('');
+    }
+  }
+
+  function renderAll(){
+    renderScore();
+    renderCards();
+    renderLog();
+    renderPricing();
+  }
+
+  /* ── tabs ── */
+  function switchTab(name){
+    if (name !== 'score' && name !== 'plan' && name !== 'log' && name !== 'pricing') name = 'score';
+    state.tab = name;
+    document.querySelectorAll('.tab-btn').forEach(function(b){
+      const on = b.dataset.tab === name;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('.tab-panel').forEach(function(p){
+      p.classList.toggle('active', p.id === 'panel-' + name);
+    });
+    save(true);
+    window.scrollTo(0, 0);
+  }
+
+  /* ── events ── */
+  function wire(){
+    /* tabs */
+    document.querySelectorAll('.tab-btn').forEach(function(b){
+      b.addEventListener('click', function(){ switchTab(b.dataset.tab); });
+    });
+
+    /* cards: approve / hold / go-log */
+    const cardsEl = document.getElementById('cards');
+    cardsEl.addEventListener('click', function(e){
+      const btn = e.target.closest('[data-act]');
+      if (!btn) return;
+      const act = btn.dataset.act;
+      const cardEl = btn.closest('[data-card]');
+      const id = btn.dataset.id || (cardEl && cardEl.dataset.card);
+      if (act === 'approve') decide(id, 'approved');
+      else if (act === 'hold') decide(id, 'held');
+      else if (act === 'golog') switchTab('log');
+    });
+    /* comment draft keep */
+    cardsEl.addEventListener('input', function(e){
+      const inp = e.target.closest('[data-input]');
+      if (inp) drafts[inp.dataset.input] = inp.value;
+    });
+    /* comment submit */
+    cardsEl.addEventListener('submit', function(e){
+      const form = e.target.closest('[data-form]');
+      if (!form) return;
+      e.preventDefault();
+      const id = form.dataset.form;
+      const inp = form.querySelector('[data-input]');
+      addComment(id, inp ? inp.value : '');
+    });
+
+    /* log: revert */
+    document.getElementById('logList').addEventListener('click', function(e){
+      const btn = e.target.closest('[data-revert]');
+      if (btn) revert(btn.dataset.revert);
+    });
+
+    /* reset */
+    document.getElementById('resetBtn').addEventListener('click', function(){
+      if (!window.confirm('승인·보류·댓글·되돌리기 기록을 모두 지우고 처음 상태로 되돌릴까요?')) return;
+      try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
+      drafts = {};
+      state = freshState();
+      switchTab('score');
+      save(true);
+      renderAll();
+    });
+
+    /* pricing: plan select (cards + chips) */
+    function selectPlan(id){
+      if (!PLANS.some(function(p){ return p.id === id; })) return;
+      state.sim.plan = id;
+      save(true);
+      renderPricing();
+    }
+    const planGrid = document.getElementById('planGrid');
+    planGrid.addEventListener('click', function(e){
+      const c = e.target.closest('[data-plan]');
+      if (c) selectPlan(c.dataset.plan);
+    });
+    planGrid.addEventListener('keydown', function(e){
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const c = e.target.closest('[data-plan]');
+      if (!c) return;
+      e.preventDefault();
+      selectPlan(c.dataset.plan);
+    });
+    document.getElementById('planChips').addEventListener('click', function(e){
+      const c = e.target.closest('[data-plan]');
+      if (c) selectPlan(c.dataset.plan);
+    });
+
+    /* pricing: slider + presets */
+    const range = document.getElementById('needRange');
+    range.addEventListener('input', function(){
+      state.sim.need = Math.min(40, Math.max(1, Number(range.value) || 1));
+      renderPricing();
+    });
+    range.addEventListener('change', function(){
+      state.sim.need = Math.min(40, Math.max(1, Number(range.value) || 1));
+      save();
+      renderPricing();
+    });
+    document.querySelectorAll('.pill-btn').forEach(function(b){
+      b.addEventListener('click', function(){
+        state.sim.need = Number(b.dataset.need);
+        save(true);
+        renderPricing();
+      });
+    });
+  }
+
+  /* ── init ── */
+  function init(){
+    load();
+    document.getElementById('barChart').innerHTML = buildBarChart();
+    document.getElementById('lineChart').innerHTML = buildLineChart();
+    wire();
+    renderAll();
+    switchTab(state.tab || 'score');
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
