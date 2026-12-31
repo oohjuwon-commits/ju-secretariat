@@ -119,7 +119,7 @@ const guides = [
 ];
 
 const categoryCopy=[
- ['모아인쇄 '+liveIds.length+'종','크기를 고르면 주문할 수 있는 수량과 가격이 표시됩니다.',36],
+ ['굿포트 '+liveIds.length+'종','크기를 고르면 주문할 수 있는 수량과 가격이 표시됩니다.',36],
  ['명함과 쿠폰','가로형, 세로형, 도장 쿠폰을 비교해 보세요.',0],
  ['스티커','사각 스티커 다섯 가지 크기와 유광·무코팅 중에서 고르세요.',37],
  ['전단지','양면 대량 전단지는 포장지와 박스 중에서 고를 수 있어요.',38],
@@ -152,7 +152,7 @@ function detail(d,index=-1){
  const p=items[d.id],g=guides[d.id];
  if(editing<0)history.replaceState({options:d},'');
  if(p.rates){document.title=p.name+" | 간편 주문";return easyDetail(d)}
- document.title=p.name+' | 모아인쇄';
+ document.title=p.name+' | 굿포트';
  $('main').innerHTML=`<section class="product" id="productTop">
   ${detailGallery(d)}
   <div class="choice">
@@ -163,6 +163,7 @@ function detail(d,index=-1){
    ${mountJump(p.id)}<div class="moreSpec"><b>참고사항</b><div><span id="optHelp"></span> <button class="textbtn" onclick="guide()">제작 가이드</button></div></div>
    <button class="customLink" onclick="jump('ready')">${icon('paper')}인쇄 파일 준비하기 ${icon('next')}</button>
    <div class="row total"><span>${quoteOnly(p.id)?'개별 견적':'예상 제작비'} <small id="qty"></small></span><strong id="price" aria-live="polite"></strong></div>
+   <div class="gpDetailTotal" id="gpDetailTotal" aria-live="polite"></div>
    <div class="row estimate"><small id="estimate"></small><button class="textbtn" onclick="quote([cur])">견적서 보기</button></div>
    <div class="checkPrice"><b>주문 전 견적 확인</b><p>${priceCheckText(d.id)}</p><button class="textbtn" onclick="checkSpecQuote()">선택한 사양으로 견적 문의 ${icon('next')}</button></div>
    <div id="orderSizeButtons"></div>
@@ -244,14 +245,15 @@ function syncDetail(){
  }
  $('optHelp').textContent=g.sizes[cur.size]+' · '+g.materials[cur.material]+(p.id===25?' · 카드만 제작하며 봉투는 포함되지 않습니다.':p.id===15?' · 코팅 없이 제작합니다.':p.id===5?' · 같은 디자인 10매, 액자와 부착재 제외':'');
  $('price').textContent=quoteOnly(cur.id)?'별도 문의':money(cost);$('qty').textContent=units(cur);
- $('estimate').textContent=p.sign?'1장 기준 · 배송비 별도':quoteOnly(cur.id)?'견적서의 금액은 예산 참고용입니다.':`1${p.unit}당 약 ${money(Math.round(cost/unit))} · ${cost>=50000?'무료배송':'배송비 3,500원'}`;
+ $('estimate').textContent=p.sign?'1장 기준 · 배송비 별도 확인':quoteOnly(cur.id)?'견적서의 금액은 예산 참고용입니다.':`1${p.unit}당 약 ${money(Math.round(cost/unit))} · ${cost>=50000?'5만 원 이상 무료배송':'예상 배송비 3,500원'}`;
+ if($('gpDetailTotal'))$('gpDetailTotal').innerHTML=typeof gpDetailTotalHTML==='function'?gpDetailTotalHTML(cur):'';
  syncGuide(cur)
 }
 
 const shipping=sum=>sum>0&&sum<50000?3500:0;
 const amountOf=list=>list.reduce((acc,d)=>acc+price(d),0);
 function pageHeading(title,caption){
- document.title=title+' | 모아인쇄';
+ document.title=title+' | 굿포트';
  return `<div class="bread"><a href="#home">홈</a> / ${title}</div><div class="pageHeading"><h1>${title}</h1><p>${caption}</p></div>`
 }
 function changeQty(i,q){
@@ -290,14 +292,14 @@ function showCart(final){
  <div class="steps"><b class="${final?'':'active'}">장바구니</b>${icon('next')}<b class="${final?'active':''}">주문 확인</b>${icon('next')}<b>주문 완료</b></div><div class="flowGrid"><div><h2>주문 상품 ${cart.length}건</h2>${shoppingRows(cart,final)}${final?deliveryForm():""}
  ${final?'<button class="textbtn" onclick="basket()">장바구니로 돌아가기</button>':'<button class="textbtn" onclick="go(\'list/0\')">다른 상품 더 담기</button>'}</div>
  <aside class="bill"><h2>예상 주문 금액</h2>${cart.some(d=>!items[d.id].rates)?'<small>일반 상품은 참고용 가격이며 제작처 확인 후 개별 견적이 필요합니다.</small>':''}${totals(cart)}
- <small>${final?'[1단계 데모 · 실제 결제/발주 미연결] 지금은 예상 금액과 견적서만 확인할 수 있습니다.':'간편 주문은 품목별 예상 운임을 적용합니다.'}</small>
+ <small>${final?'[굿포트 통합 v2 데모 · 실제 결제/발주 및 가격 공식 확정 전] 지금은 예상 금액과 견적서만 확인할 수 있습니다.':'간편 주문은 품목별 예상 운임을 적용합니다.'}</small>
  <button class="outline" onclick="quote(cart,true)">견적서 보기</button>
  ${inquiry?'<p>에코백과 머그컵은 별도 견적 상품입니다. 예산 확인 후 제작 가능 여부를 문의해 주세요.</p><button class="mainbtn" onclick="cartQuoteInquiry()">선택 사양으로 문의</button>':final?'<div id="checkoutError" role="alert"></div><button class="mainbtn" id="finish" onclick="finishOrder()">주문 접수 안내 보기</button>':'<button class="mainbtn" onclick="checkout()">주문 확인하기</button>'}
  </aside></div></section>`
 }
 function showOrders(){
- if(!orders.length){$('main').innerHTML=emptyPage('주문 내역','1단계 데모에서는 주문이 저장되지 않습니다.','paper');return}
- $('main').innerHTML=`<section class="flowPage">${pageHeading('주문 내역','1단계 데모에서는 주문이 저장되지 않습니다.')}
+ if(!orders.length){$('main').innerHTML=emptyPage('주문 내역','통합 v2 데모에서는 주문이 저장되지 않습니다.','paper');return}
+ $('main').innerHTML=`<section class="flowPage">${pageHeading('주문 내역','통합 v2 데모에서는 주문이 저장되지 않습니다.')}
  ${orders.map((o,i)=>{
  if(o.note)return requestCard(o); const sum=amountOf(o.lines),p=items[o.lines[0].id];
  return `<article class="orderLine"><a href="#order/${o.ref}"><img alt="${p.name}" src="${linePic(o.lines[0])}"></a><div class="orderText"><small>${esc(o.date)} · ${esc(o.ref)}</small>${orderBadge(o)}<div class="row"><h3><a href="#order/${o.ref}">${p.name}${o.lines.length>1?' 외 '+(o.lines.length-1)+'건':''}</a></h3><b>${money(sum+delivery(o.lines))}</b></div><div class="lineActions"><button onclick="go('order/${o.ref}')">상세 보기</button><button onclick="reorder(${i})">같은 사양으로 재주문</button></div></div></article>`
@@ -306,9 +308,9 @@ function showOrders(){
 function showOrder(ref){
  const idx=orders.findIndex(o=>o.ref===ref);
  if(idx<0){showOrders();return}
- const o=orders[idx];if(o.note){$("main").innerHTML=`<section class="flowPage">${pageHeading("맞춤 견적 요청","1단계 데모")}${requestCard(o)}<a href="#orders">주문 내역</a></section>`;return}
+ const o=orders[idx];if(o.note){$("main").innerHTML=`<section class="flowPage">${pageHeading("맞춤 견적 요청","통합 v2 데모")}${requestCard(o)}<a href="#orders">주문 내역</a></section>`;return}
  $('main').innerHTML=`<section class="flowPage">${pageHeading('주문 상세',esc(o.date)+' · '+esc(o.ref))}<div class="flowGrid"><div><h2>저장한 상품</h2>${shoppingRows(o.lines,true,idx)}${consentReceipt(o)}<div class="adminActions"><button onclick="historyPage()">주문 내역으로</button>${window.MOA?.admin?`<a href="#admin/${esc(o.ref)}">발주 준비 보기</a>`:""}</div></div>
- <aside class="bill"><h2>${o.review?"검토용 예상 금액":"주문 금액"}</h2>${orderBadge(o)}${totals(o.lines)}<small>${esc(o.state||"접수")} · 1단계 데모 주문입니다. 실제 인쇄나 발송은 진행되지 않습니다.</small><button class="mainbtn" onclick="reorder(${idx})">같은 사양으로 재주문</button></aside></div></section>`
+ <aside class="bill"><h2>${o.review?"검토용 예상 금액":"주문 금액"}</h2>${orderBadge(o)}${totals(o.lines)}<small>${esc(o.state||"접수")} · 통합 v2 데모 주문입니다. 실제 인쇄나 발송은 진행되지 않습니다.</small><button class="mainbtn" onclick="reorder(${idx})">같은 사양으로 재주문</button></aside></div></section>`
 }
 function showGuide(id){
  $('main').innerHTML=`<section class="flowPage">${pageHeading('제작 가이드','상품마다 필요한 인쇄 파일과 준비 사항을 확인해 보세요.')}
@@ -320,7 +322,7 @@ function guideItem(i){
  const p=items[i],g=guides[i];
  document.querySelector('.guidePage select').value=i;
  history.replaceState(history.state,'','#guide/'+i);
- document.title=p.name+' 제작 가이드 | 모아인쇄';
+ document.title=p.name+' 제작 가이드 | 굿포트';
  $('guideItem').innerHTML=`<img src="${pic(i,true)}" alt="${p.name} 활용 예시"><h3>${sizeName(i)} · ${allowedChoices({id:i},'size').map(j=>p.s[j]).join(' / ')} mm</h3><p>${g.file}</p>${mountIds.includes(i)?`<a href="${mountPath(i,0)}" class="mountInline">그림으로 보는 ${mountLabel(i)} →</a>`:''}<a class="mainbtn" href="#p/${i}">${p.name} 자세히 보기</a>`
 }
 function basket(){move('cart')}

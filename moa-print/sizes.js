@@ -24,7 +24,7 @@ const formatGroups=[
  ['전체',liveIds],['명함·쿠폰',[36,0,14,15]],['스티커',[37]],['전단지',[38,2,23]],['매장 홍보물',[40,41,5,42,43,44]],['엽서·청첩장',[24,25]],['봉투',[39]]
 ];
 function formatList(){
- document.title='사이즈별 간편 편집 | 모아인쇄';
+ document.title='사이즈별 간편 편집 | 굿포트';
  $('main').innerHTML=`<section class="formatHome">
  <div class="formatHead"><div><h1>간편 편집</h1><p>상품별로 정해진 규격을 선택하면 바로 편집할 수 있어요.</p></div>
  <label>${icon('search')}<input type="search" id="formatQuery" aria-label="상품명 또는 규격 검색" placeholder="예) 명함, A4, 90×50" oninput="displayFormats()"></label></div>

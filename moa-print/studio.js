@@ -233,9 +233,9 @@ function enter(id){
 }
 function mount(v,index){
  doc=v;slot=index;original=cart[index];sel=-1;zoom=1;tab=fileSession?1:0;undo=[];redo=[];snap=[];dirty=false;
- document.body.classList.add('studio');document.title='디자인실 | 모아인쇄';
+ document.body.classList.add('studio');document.title='디자인실 | 굿포트';
  $('main').innerHTML=`<div id="desk">
- <div class="topS">${fileSession?`<button id="returnFile" onclick="Studio.finishFile(false)">${icon('prev')}파일 선택</button><strong class="quickTitle">간편 편집</strong>`:`<a href="${v.sized?'#edit':'#home'}">${icon('prev')}${v.sized?'간편 편집':'모아인쇄'}</a>
+ <div class="topS">${fileSession?`<button id="returnFile" onclick="Studio.finishFile(false)">${icon('prev')}파일 선택</button><strong class="quickTitle">간편 편집</strong>`:`<a href="${v.sized?'#edit':'#home'}">${icon('prev')}${v.sized?'간편 편집':'굿포트'}</a>
  <button onclick="Studio.files()">${icon('folder')}내 디자인</button>`}
  <input id="docname" aria-label="디자인 이름" maxlength="40" value="${esc(doc.name)}" oninput="Studio.rename(this.value)">
  <span id="autos">이 브라우저에 저장</span>
@@ -587,7 +587,7 @@ function makePDF(v){
  const marker=len;push(`xref\n0 ${offsets.length}\n0000000000 65535 f \n`);
  for(const off of offsets.slice(1))push((''+off).padStart(10,'0')+' 00000 n \n');
  push(`trailer\n<< /Root 1 0 R /Size ${offsets.length} >>\nstartxref\n${marker}\n%%EOF\n`);
- return new File(chunks, (v.name||'모아인쇄')+'.pdf',{type:'application/pdf'})
+ return new File(chunks, (v.name||'굿포트')+'.pdf',{type:'application/pdf'})
 }
 async function output(pdf){
  const v=structuredClone(doc);
@@ -597,7 +597,7 @@ async function output(pdf){
    const c=document.createElement('canvas');paint(c,v.pages[v.at],v.d,2600);
    const blob=await new Promise(resolve=>c.toBlob(resolve,'image/png'));
    if(!blob)throw Error();
-   downloadFile(new File([blob],(v.name||'모아인쇄')+'_'+(v.at+1)+'.png',{type:'image/png'}))
+   downloadFile(new File([blob],(v.name||'굿포트')+'_'+(v.at+1)+'.png',{type:'image/png'}))
   }
   dial.close()
  }catch{toast('사진을 확인하고 다시 다운로드해 주세요.')}

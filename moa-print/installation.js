@@ -171,7 +171,7 @@ function expandMount(id,f,i){
 function mountPage(id,raw){
  if(!mountIds.includes(id))id=41;
  const f=/^\d+$/.test(raw)&&mounting[id][+raw]?+raw:0;
- document.title=items[id].name+' '+mountLabel(id)+' | 모아인쇄';
+ document.title=items[id].name+' '+mountLabel(id)+' | 굿포트';
  $('main').innerHTML=`<div class="mountPage">
  <a class="mountHome" href="#home">홈</a>　/　설치 가이드
  <h1>설치 가이드</h1>
@@ -187,7 +187,7 @@ async function copyMount(id,f){
 }
 function printMount(id,f){
  const slot=$('print'),old=slot.innerHTML;
- slot.innerHTML=`<div class="mountPrint"><h1>모아인쇄　·　설치 가이드</h1>${mountPanel(id,f,true)}</div>`;
+ slot.innerHTML=`<div class="mountPrint"><h1>굿포트　·　설치 가이드</h1>${mountPanel(id,f,true)}</div>`;
  window.addEventListener('afterprint',()=>{slot.innerHTML=old},{once:true});
  window.print()
 }

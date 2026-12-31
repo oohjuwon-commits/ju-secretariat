@@ -14,12 +14,12 @@ const printIdeas=[
  [38,1,'나눠 줄 전단지 뒷면에 약도를 넣어 보세요.'],[5,0,'매장 입구와 계산대에 붙일 행사 포스터를 같은 디자인으로 10장 준비하세요.'],[23,2,'참가자에게 나눠 줄 소량의 안내문을 준비하세요.']]}
 ];
 function recommendPage(key){
- document.title='AI 추천 미리보기 | 모아인쇄';
+ document.title='AI 추천 미리보기 | 굿포트';
  const selected=printIdeas.findIndex(x=>x.key===key);
  $('main').innerHTML=`<section class="ideas">
   <div class="ideasIntro"><strong><span aria-hidden="true">✦</span> AI 추천 <small>미리보기</small></strong>
   <h1>어떤 일을 준비하고 계세요?</h1>
-  <p>지금은 모아인쇄가 미리 고른 상품을 보여드려요. AI 맞춤 추천은 준비 중입니다.</p></div>
+  <p>지금은 굿포트가 미리 고른 상품을 보여드려요. AI 맞춤 추천은 준비 중입니다.</p></div>
   <div class="ideaTopics" role="group" aria-label="인쇄 목적">${printIdeas.map((x,i)=>`<button type="button" onclick="chooseIdea(${i})" aria-controls="ideaResults">${x.label}</button>`).join('')}</div>
   <div id="ideaResults"></div></section>`;
  chooseIdea(Math.max(0,selected),false)

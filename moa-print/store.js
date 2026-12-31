@@ -89,7 +89,7 @@ async function shareItem(id){
 }
 function mine(){
  const drafts=reading('drafts').filter(v=>allowed(v.d));
- $('main').innerHTML=`<section class="flowPage">${pageHeading('마이페이지','내 디자인과 장바구니를 확인하세요. (1단계 데모)')}${profileSummary()}<div class="routeList">${window.MOA?.admin?'<a class="outline" href="#admin" onclick="dial.close()">발주 관리</a>':""}<button onclick="historyPage()">주문 내역 ${orders.length}건 ${icon('next')}</button><button onclick="openSaved()">찜한 상품 ${saved.length}개 ${icon('next')}</button><button onclick="basket()">장바구니 ${cart.length}건 ${icon('next')}</button></div><div class="head"><h2>내 디자인</h2><a href="#studio">디자인실</a></div><div class="tpl">${drafts.map((d,i)=>`<button onclick="go('studio/${d.key}')"><canvas id="mine${i}"></canvas>${esc(d.name||'이름 없음')}</button>`).join('')||'<a href="#templates">첫 디자인 만들기</a>'}</div></section>`;
+ $('main').innerHTML=`<section class="flowPage">${pageHeading('마이페이지','내 디자인과 장바구니를 확인하세요. (통합 v2 데모)')}${profileSummary()}<div class="routeList">${window.MOA?.admin?'<a class="outline" href="#admin" onclick="dial.close()">발주 관리</a>':""}<button onclick="historyPage()">주문 내역 ${orders.length}건 ${icon('next')}</button><button onclick="openSaved()">찜한 상품 ${saved.length}개 ${icon('next')}</button><button onclick="basket()">장바구니 ${cart.length}건 ${icon('next')}</button></div><div class="head"><h2>내 디자인</h2><a href="#studio">디자인실</a></div><div class="tpl">${drafts.map((d,i)=>`<button onclick="go('studio/${d.key}')"><canvas id="mine${i}"></canvas>${esc(d.name||'이름 없음')}</button>`).join('')||'<a href="#templates">첫 디자인 만들기</a>'}</div></section>`;
  drafts.forEach((d,i)=>Studio.mini($('mine'+i),d.pages[0],d.d))
 }
 function swipe(el,fn){
@@ -99,7 +99,7 @@ function shelf(title,ids,url){
  return `<section class="shelf"><div class="head"><h2>${title}</h2><a href="#${url}">전체보기</a></div>${cards(ids)}</section>`
 }
 function home(){
- $('main').innerHTML=`${intro()}${situationBanner()}${cardOrderSection()}${expressShelf()}
+ $('main').innerHTML=`${intro()}${gpHomeCats()}${situationBanner()}${cardOrderSection()}${gpSetSection()}${expressShelf()}
  <div class="centerStrip"><a class="outline" href="#edit">크기별 간편 편집</a><a href="#list/0">전체 상품 ${liveIds.length}종 보기</a></div>
  ${shelf('매장 홍보물',[40,41,42,43,44],'collection/6')}
  ${shelf('명함과 도장 쿠폰',[0,14,15],'collection/1')}
@@ -121,7 +121,7 @@ function templateList(id){
 const categoryThemes=['#5543ba','#1b5a51','#174589','#f58139','#773849','#236a56','#bb1b30','#2d4da7','#a86168','#147779','#29447d','#7848a1','#7f3326','#007282'];
 function collection(i){
  const [label,ids,slogan,heading]=collections[i];
- document.title=label+' | 모아인쇄';
+ document.title=label+' | 굿포트';
  const tags=i===6?[['입구·외벽',[40,41]],['유리창·벽면',[42,5]],['안내·메뉴판',[43,44]]]:i===0?ids.map(id=>[items[id].name,[id]]):[];
  const sets=[['전체보기',ids],...tags];
  $('main').innerHTML=`<section class="collection${i===6?' signsCollection':''}" aria-label="${label}"><div class="catArt" style="--color:${categoryThemes[i]}"><div><h1>${slogan}<br>${heading}</h1><a href="#p/${ids[0]}">상품 보기</a></div><div class="artStack"${ids.length===1?' data-single="true"':''}>${[ids[1]??ids[0],ids[0]].map(id=>`<img src="${pic(id)}" alt="">`).join('')}</div></div><div class="catChips">${sets.map(([title,arr],k)=>`<button class="${k?'':'chosen'}">${title}${k?' <span>'+arr.length+'</span>':''}</button>`).join('')}</div>${i===1?cardOrderSection():''}<div id="collectionCards">${cards(ids)}</div></section>`;

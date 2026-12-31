@@ -1,0 +1,219 @@
+/* ===== 굿포트(GOODPORT) 통합 v2 — 리브랜딩 · 통합 카테고리 · 박스 2종 · 세트 · 총액 표시 ===== */
+.logo span{color:var(--brand)}
+.logo .logoKo{font-size:12px;font-weight:800;letter-spacing:-.02em;color:#5a5d74;margin-left:4px;align-self:flex-end;padding-bottom:4px}
+
+#gpbar{display:flex;gap:6px;min-height:0;overflow:auto;scrollbar-width:none;padding:0 0 10px;border-bottom:1px solid var(--line);margin-top:-4px}
+#gpbar a{flex:1 0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:8px 12px;border-radius:10px;border:1px solid transparent;line-height:1.25;min-width:max-content}
+#gpbar a b{font-size:14px;font-weight:750;letter-spacing:-.04em}
+#gpbar a small{font-size:11.5px;color:#73768b;font-weight:500}
+#gpbar a:hover{background:#f4f3ff}
+#gpbar a.current{background:var(--tint);border-color:#cfcaff;color:var(--brand)}
+#gpbar a.current small{color:#5a55a8}
+
+/* 홈 통합 카테고리 */
+.gpCats{margin:26px auto 34px}
+.gpCatsHead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.gpCatsHead h2{font-size:23px;font-weight:780;letter-spacing:-.05em}
+.gpCatsHead p{font-size:14px;color:var(--muted)}
+.gpEyebrow{display:inline-block;font-size:12px;font-weight:800;color:var(--brand);background:#eeecff;border-radius:20px;padding:3px 10px;margin-bottom:6px;letter-spacing:-.01em}
+.gpCatsGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gpCat{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:16px 16px 14px;border-radius:14px;background:var(--bg);border:1px solid transparent;transition:transform .16s,box-shadow .16s;overflow:hidden}
+.gpCat:hover{transform:translateY(-2px);box-shadow:0 10px 22px #1b1b3a17;color:inherit}
+.gpCat i{position:absolute;right:12px;top:8px;font:800 26px/1 'Arial Narrow',Arial,sans-serif;font-style:normal;opacity:.22;color:var(--fg)}
+.gpCat b{font-size:18px;font-weight:800;letter-spacing:-.04em;color:var(--fg)}
+.gpCat small{font-size:13px;color:#555a6c;font-weight:500}
+.gpCat span{margin-top:8px;font-size:13px;font-weight:700;color:var(--fg)}
+
+/* 상황별 통합 배너 (4개 · 01 강조) */
+.sitGrid.four{grid-template-columns:1.45fr 1fr 1fr 1fr}
+.sitMain{border:1.5px solid #b9d4ff;box-shadow:0 8px 20px #1f4f9714}
+.sitMain h3{font-size:23px}
+.sitMain p{font-size:14.5px}
+.sitBox{background:linear-gradient(135deg,#fff1dc,#fffaf3)}
+.sitBox .sitGo{color:#8a5a0b}
+.sitSoon{font-style:normal;font-size:11px;font-weight:800;background:#fff;border:1px solid #ecc983;color:#8a5a0b;border-radius:20px;padding:1px 7px;vertical-align:2px;margin-left:4px}
+
+/* 사장님 세트 3종 */
+.gpSets{margin:0 auto 40px;padding:22px 24px 18px;border:1px solid #e4e1ff;border-radius:20px;background:linear-gradient(180deg,#fcfbff,#f4f2ff)}
+.gpSetsHead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.gpSetsHead h2{font-size:23px;font-weight:760;letter-spacing:-.05em}
+.gpWarn{font-style:normal;font-size:12.5px;font-weight:700;color:#8a5a0b;background:#fff4dd;border:1px solid #f0d29a;border-radius:20px;padding:3px 10px}
+.gpSetsGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.gpSet{display:flex;flex-direction:column;gap:5px;padding:17px 16px 15px;border-radius:15px;background:#fff;border:1px solid #e8e5fb}
+.gpSet small{font-size:11.5px;font-weight:800;color:var(--brand);letter-spacing:.02em}
+.gpSet h3{font-size:19px;font-weight:800;letter-spacing:-.04em}
+.gpSet p{font-size:13px;color:#5d6176;line-height:1.5;min-height:2.9em}
+.gpSet ul{margin:3px 0 4px;padding-left:16px;font-size:13px;color:#43475a;line-height:1.65}
+.gpSet strong{font-size:23px;font-weight:850;color:#111;letter-spacing:-.03em}
+.gpSetBtns{display:flex;gap:7px;margin-top:5px}
+.gpSetBtns button{flex:1;min-height:40px;font-size:14px}
+.gpSmall{font-size:12.5px;color:#6a6e82;line-height:1.6;margin-top:10px}
+.gpSetSheet{display:grid;gap:12px;font-size:15px;line-height:1.65}
+.gpSetItems{padding-left:18px;display:grid;gap:5px}
+.gpSetItems a{color:var(--brand);font-weight:650}
+.gpSetPrice{font-size:16px}
+.gpSetPrice b{font-size:22px;color:var(--brand)}
+.gpSetPrice em{font-style:normal;font-size:12px;color:#8a5a0b;background:#fff4dd;border-radius:20px;padding:2px 8px;margin-left:6px}
+.gpNoFile{display:grid;gap:12px;font-size:15px;line-height:1.7}
+.gpChecks{padding-left:18px;list-style:disc;color:#4a4f63;font-size:14px;display:grid;gap:3px}
+
+/* 통합 명함 주문창 — 두 갈래 + 장당 단가 */
+.cardBranches{display:grid;gap:10px}
+.cardBranch{padding:11px 12px 12px;border-radius:14px;border:1px solid #e2e7f0;background:#fff}
+.cardBranch.indigo{background:#fbfcff}
+.cardBranch.general{background:#fffafa;border-color:#f2dcdc}
+.cardBranchHead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:7px}
+.cardBranchHead b{font-size:14px;font-weight:800;letter-spacing:-.03em}
+.cardBranch.indigo .cardBranchHead b{color:#1f4f97}
+.cardBranch.general .cardBranchHead b{color:#c4090f}
+.cardBranchHead span{font-size:12.5px;color:#6a6e82}
+.cardTiers.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cardTiers.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cardTier .unit{font-size:12px;font-weight:700;color:#3f4560;letter-spacing:-.02em}
+.cardTier.best .unit{color:#c4090f}
+.cardWin .cardTier .unit{font-size:11.5px}
+.cardPrice .gpBreak{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:7px 9px;border-radius:9px;background:#fff;border:1px dashed #cdd8ee;font-size:13.5px;color:#3a4157}
+.cardPrice .gpBreak i{font-style:normal;color:#8a91a8}
+.cardPrice .gpBreak b{margin-left:auto;font-size:17px;font-weight:850;color:#111}
+
+/* 상품 카드 총액 표시 */
+.gpTotalNote{margin:4px 0 0;font-size:12.5px;color:#5c6478;line-height:1.45;font-weight:500}
+.gpTotalNote b{color:#191a27;font-weight:800}
+.gpTotalNote span{display:inline-block;margin-left:4px;color:#1c6b3b;font-weight:700}
+.gpTotalNote.ask{color:#8a5a0b}
+.gpTotalNote.ask b{color:#8a5a0b}
+.gpDetailTotal{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:-6px 0 12px;padding:10px 12px;border-radius:11px;background:#f5f8fe;border:1px solid #e1e8f4;font-size:14px;color:#3a4157}
+.gpDetailTotal i{font-style:normal;color:#8a91a8}
+.gpDetailTotal b{font-size:17px;font-weight:850;color:#111}
+.gpDetailTotal em{font-style:normal;font-size:12px;color:#1c6b3b;font-weight:700}
+
+/* GP 통합 카테고리 페이지 */
+.gpPage{margin-top:6px;min-height:60vh}
+.gpHead{margin:4px 0 16px}
+.gpHead h1{font-size:32px;font-weight:850;letter-spacing:-.06em}
+.gpHead p{font-size:15px;color:#555a6c;line-height:1.6;margin-top:6px;max-width:820px}
+.gpNotice{padding:11px 14px;border-radius:11px;background:#f5f7ff;border:1px solid #dfe4fb;font-size:13.5px;color:#3b4160;line-height:1.6;margin-bottom:16px}
+.gpBlock{margin:24px 0 8px}
+.gpBlock h2{font-size:22px;font-weight:800;letter-spacing:-.05em;margin-bottom:11px}
+.gpBlock h2 small{font-size:13px;font-weight:600;color:#6a6e82;margin-left:6px}
+.gpBlockHead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.gpBlockHead h2{margin-bottom:0}
+.gpCatTiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-bottom:14px}
+.gpCatTiles button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:11px 12px;border-radius:11px;border:1px solid #dfe3f0;background:#fff;text-align:left;font-weight:700;font-size:14px}
+.gpCatTiles button:hover{border-color:#9db8e8;color:#1f4f97}
+.gpCatTiles span{font-size:12px;color:#6a6e82;font-weight:600}
+.gpCtaRow{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+.gpCtaRow a,.gpCtaRow button{min-height:44px;padding:10px 16px;border-radius:10px;font-weight:700;font-size:14.5px;display:inline-flex;align-items:center}
+.gpTabs{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 14px}
+.gpTabs button{padding:9px 14px;border-radius:24px;border:1px solid #dfe1ec;background:#fff;font-size:14px;font-weight:650}
+.gpTabs button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.gpChips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.gpChips button{padding:7px 11px;border-radius:20px;border:1px solid #dfe1ec;background:#fff;font-size:13px;font-weight:600}
+.gpChips button.on{background:var(--tint);border-color:var(--brand);color:var(--brand)}
+.gpChips button span{font-size:12px;color:#73768b;margin-left:2px}
+.gpChips.readOnly span{padding:6px 10px;border-radius:20px;background:#f4f4fa;border:1px solid #e4e5ef;font-size:12.5px;color:#4f536a}
+.gpChips.readOnly b{color:var(--brand)}
+
+/* 박스 단위 포장재 그리드 */
+.gpBulkGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 14px}
+.gpBulkCard{position:relative;display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:14px;border:1px solid #e6e8f1;background:#fff;min-width:0}
+.gpBulkCard h3{font-size:14.5px;font-weight:750;line-height:1.4;letter-spacing:-.03em;word-break:keep-all;overflow-wrap:anywhere}
+.gpBulkCard p{font-size:12.5px;color:#5c6176;line-height:1.5}
+.gpBulkCard strong{font-size:17px;font-weight:850;color:#111;margin-top:3px}
+.gpBulkCard s{font-size:12px;color:#9a9db0;font-weight:500}
+.gpBulkImg{position:relative;aspect-ratio:1.1;border-radius:10px;background:#f3f4f9;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.gpBulkImg img{width:100%;height:100%;object-fit:cover}
+.gpSold{position:absolute;left:6px;top:6px;font-style:normal;font-size:11px;font-weight:800;background:#3a3d52;color:#fff;border-radius:6px;padding:2px 6px}
+.gpBrandTag{align-self:flex-start;display:inline-block;font-size:11px;font-weight:800;border-radius:20px;padding:2px 8px;letter-spacing:-.01em}
+.gpBrandTag.gpPulp{background:#e7f6ec;color:#1c6b3b}
+.gpBrandTag.gpGood{background:#eeecff;color:var(--brand)}
+.gpLink{font-size:12.5px;font-weight:700;color:#1c6b3b;margin-top:3px}
+.gpBulkText{min-height:190px}
+.gpBulkText .gpPack{color:#2f354d;font-weight:650}
+.gpBulkText .gpAsk{color:#8a5a0b;font-weight:700;margin-top:auto;padding-top:6px}
+.gpBulkText .outline{margin-top:6px;font-size:13px;padding:8px 10px;min-height:38px}
+.gpAsk{margin-top:auto}
+
+/* 박스 제작 */
+.gpBoxGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.gpBoxCard{display:flex;flex-direction:column;gap:5px;padding:15px 15px 13px;border-radius:14px;border:1px solid #eee4cf;background:#fffdf8}
+.gpBoxCard h3{font-size:17px;font-weight:800;letter-spacing:-.04em}
+.gpBoxIcon{font-size:22px;line-height:1}
+.gpBoxCard dl{margin:3px 0;display:grid;gap:2px;font-size:13px}
+.gpBoxCard dl div{display:flex;gap:8px}
+.gpBoxCard dt{color:#8a8da0;min-width:34px}
+.gpBoxCard dd{color:#33384d;font-weight:600}
+.gpBoxPrice{font-size:13px!important;font-weight:750;color:#8a5a0b!important;margin-top:2px}
+.gpBoxCard .outline{margin-top:6px;font-size:13.5px;min-height:40px}
+.gpCustomCard{padding:18px;border-radius:14px;border:1px dashed #c9cdf0;background:#fafaff}
+.gpCustomCard h3{font-size:18px;font-weight:800;margin-bottom:4px}
+.gpCustomCard p{font-size:14px;color:#4c5168;line-height:1.6}
+.gpGolGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.gpGolGrid div{display:flex;flex-direction:column;gap:1px;padding:13px 14px;border-radius:12px;background:#f7f5ee;border:1px solid #ebe4d2}
+.gpGolGrid b{font-size:17px;font-weight:850;color:#7a5a19}
+.gpGolGrid span{font-size:13px;font-weight:650;color:#3c3f52}
+.gpGolGrid small{font-size:12px;color:#6b6f82}
+.gpQuoteBox{padding:20px 20px 18px;border-radius:16px;border:1px solid #e2e2f6;background:#fbfbff}
+.gpQuoteBox>p{font-size:14px;color:#4c5168;line-height:1.6}
+.gpBoxForm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.gpBoxForm label{display:grid;gap:4px;font-size:13px;font-weight:700;color:#3a3d52}
+.gpBoxForm input,.gpBoxForm select{padding:10px 11px;font-size:14px}
+.gpQuoteBox .mainbtn{min-height:46px;padding:10px 20px;font-size:15px}
+
+/* AI·SNS 구독 */
+.gpTiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:6px 0 4px}
+.gpTier{display:flex;flex-direction:column;gap:4px;padding:17px 16px;border-radius:15px;border:1px solid #e6e2f7;background:#fff}
+.gpTier.best{border-color:#c9c0ff;background:#faf9ff;box-shadow:0 8px 18px #4d40df14}
+.gpTier small{font-size:11.5px;font-weight:800;color:var(--brand)}
+.gpTier h3{font-size:19px;font-weight:800}
+.gpTier strong{font-size:22px;font-weight:850;color:#111}
+.gpTier p{font-size:13px;color:#4c5168;line-height:1.55}
+.gpTier em{font-style:normal;font-size:12px;color:#7a7e92}
+.gpBullets{padding-left:19px;display:grid;gap:5px;font-size:14.5px;color:#3c4157;line-height:1.65}
+.gpTableWrap{overflow:auto;border-radius:12px;border:1px solid #e4e6f0;margin-bottom:6px}
+.gpTable{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13.5px}
+.gpTable th,.gpTable td{padding:11px 12px;border-bottom:1px solid #eceef5;text-align:left;vertical-align:top}
+.gpTable th{background:#f6f7fb;color:#555a6e;font-size:12.5px}
+.gpTable td{white-space:normal}
+.gpTable td b{color:#1f2338}
+
+@media(max-width:900px){
+ .sitGrid.four{grid-template-columns:1fr 1fr}
+ .sitMain{grid-column:1/-1}
+ .gpCatsGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .gpSetsGrid,.gpBoxGrid,.gpTiers{grid-template-columns:1fr}
+ .gpBulkGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .gpGolGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .gpBoxForm{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ #gpbar{gap:4px;padding-bottom:8px}
+ #gpbar a{padding:7px 10px}
+ #gpbar a b{font-size:13px}
+ #gpbar a small{font-size:10.5px}
+ .gpCatsGrid{grid-template-columns:1fr 1fr}
+ .gpCat{padding:13px 12px 11px}
+ .gpCat b{font-size:16px}
+ .gpSets{padding:16px 14px 14px;border-radius:15px}
+ .gpSetsHead h2{font-size:20px}
+ .gpSet p{min-height:0}
+ .sitGrid.four{grid-template-columns:1fr}
+ .gpBulkGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .gpHead h1{font-size:25px}
+ .gpBlock h2{font-size:19px}
+ .gpGolGrid{grid-template-columns:1fr 1fr}
+ .gpBoxForm{grid-template-columns:1fr 1fr}
+ .gpCtaRow a,.gpCtaRow button{flex:1 1 100%;justify-content:center}
+ .cardTier .unit{font-size:10.5px}
+ .cardWin .cardBranchHead b{font-size:13px}
+ .cardWin .cardBranchHead span{font-size:11.5px}
+ .gpDetailTotal{font-size:13px}
+}
+
+/* 히어로 파일 진입 버튼 */
+.gpFileBtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.gpFileBtns a,.gpFileBtns button{min-height:46px;padding:10px 18px;border-radius:11px;font-size:15px;font-weight:750;display:inline-flex;align-items:center}
+.pitch .gpTrust{margin:8px 0 0;font-size:13px;color:#4c5168;font-weight:600}
+@media(max-width:700px){
+ .gpFileBtns a,.gpFileBtns button{flex:1 1 100%;justify-content:center}
+}

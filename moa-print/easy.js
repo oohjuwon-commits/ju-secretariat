@@ -58,8 +58,10 @@ function expressInput(){
 }
 function intro(){
  return `<div class="firstPrint">
- <div class="pitch"><h1>인쇄, 이렇게 쉬워도 돼??</h1><p>원하는 상품과 수량을 입력해 보세요.</p>
+ <div class="pitch"><small class="gpEyebrow">굿포트 GOODPORT · 인쇄·포장·박스·AI 한 집에서</small><h1>인쇄, 이렇게 쉬워도 돼??</h1><p>원하는 상품과 수량을 입력해 보세요.</p>
  ${expressInput()}
+ <div class="gpFileBtns"><a class="mainbtn" href="#list/0">파일 있어요, 바로 주문</a><button type="button" class="outline" onclick="gpNoFile()">파일 없어요, 템플릿·상담</button></div>
+ <p class="gpTrust">회원가입 없이 견적 확인 · 디자인 파일 없어도 시작 가능</p>
  <div class="sampleQ"><button onclick="matchOrder('실외용 배너 1세트')">실외용 배너 1세트</button>${basics.slice(0,2).map((b,i)=>`<button onclick="matchOrder(items[${36+i}].example)">${b[10]}</button>`).join('')}</div></div></div>`
 }
 function expressShelf(){
@@ -145,13 +147,13 @@ function requestForm(brief='',verified=false){
  show('맞춤 견적 요청',`<form id="customForm" class="easyForm"><p>${brief?'상담 요청으로만 저장됩니다. 실제 주문은 상품에 등록된 규격으로만 가능합니다.':'상품과 수량, 용도를 적어 주세요.'}</p>
  <label>요청 내용<textarea rows="4" name="note" maxlength="550" required placeholder="예) 카페 로고 스티커 1,000매 디자인 의뢰">${esc(brief)}</textarea></label>
  <label>상호 또는 이름<input name="name" maxlength="50" required></label>
- <p>1단계 데모입니다. 이름과 요청 내용은 서버에 저장·전송되지 않으며, 실제 발주나 결제는 진행되지 않습니다. <a class="legalLink" href="#policy/privacy" target="_blank" rel="noopener">개인정보 처리방침 ↗</a></p>
+ <p>통합 v2 데모입니다. 이름과 요청 내용은 서버에 저장·전송되지 않으며, 실제 발주나 결제는 진행되지 않습니다. <a class="legalLink" href="#policy/privacy" target="_blank" rel="noopener">개인정보 처리방침 ↗</a></p>
  <button class="mainbtn">견적 요청 보내기</button><small role="alert"></small></form>`);
  $('customForm').onsubmit=e=>{
   e.preventDefault();const f=e.target;
   const note=f.elements.note.value.trim(),name=f.elements.name.value.trim();
   if(!name||!note){f.querySelector('small').textContent='내용과 이름을 입력해 주세요.';return}
-  show('1단계 데모 · 실제 결제/발주 미연결', `<div class="demoNotice"><p><b>맞춤 견적 요청은 아직 서버로 전송되지 않아요.</b> 1단계 데모에서는 상담 내용이 저장·접수되지 않습니다. 정식 오픈 후 접수 기능이 연결됩니다.</p><div class="routeList"><button class="mainbtn" onclick="dial.close()">확인</button></div></div>`)
+  show('굿포트 통합 v2 데모 · 실제 결제/발주 및 가격 공식 확정 전', `<div class="demoNotice"><p><b>맞춤 견적 요청은 아직 서버로 전송되지 않아요.</b> 통합 v2 데모에서는 상담 내용이 저장·접수되지 않습니다. 정식 오픈 후 접수 기능이 연결됩니다.</p><div class="routeList"><button class="mainbtn" onclick="dial.close()">확인</button></div></div>`)
  }
 }
 function easyDetail(d){
@@ -204,8 +206,8 @@ function selectFast(q){
 }
 function autoArt(){
  const t=items[cur.id];
- show('문구로 시안 만들기',`<form class="easyForm" id="makeDraft"><p>입력한 문구로 편집 가능한 시안을 만듭니다.</p><label>상호 또는 제목<input required maxlength="38" name="brand" placeholder="예) 모아커피"></label><label>함께 넣을 문구<input name="copy" required maxlength="80" placeholder="${['이름과 연락처','맛있게 드세요','신메뉴 출시','회사 주소와 연락처'][cur.id-36]}"></label><label>디자인 스타일<select name="styleChoice">${presets.map((p,i)=>`<option value="${i}">${p[4]}</option>`).join('')}</select></label><div class="demoArt"><canvas id="artSample"></canvas></div><button class="mainbtn">디자인실에서 완성하기</button></form>`);
+ show('문구로 시안 만들기',`<form class="easyForm" id="makeDraft"><p>입력한 문구로 편집 가능한 시안을 만듭니다.</p><label>상호 또는 제목<input required maxlength="38" name="brand" placeholder="예) 예시상점"></label><label>함께 넣을 문구<input name="copy" required maxlength="80" placeholder="${['이름과 연락처','맛있게 드세요','신메뉴 출시','회사 주소와 연락처'][cur.id-36]}"></label><label>디자인 스타일<select name="styleChoice">${presets.map((p,i)=>`<option value="${i}">${p[4]}</option>`).join('')}</select></label><div class="demoArt"><canvas id="artSample"></canvas></div><button class="mainbtn">디자인실에서 완성하기</button></form>`);
  const form=$('makeDraft'),v=form.elements;
- const sample=()=>{let d=fresh(t.id,+v.styleChoice.value);d.q=cur.q;d.size=cur.size;d.brief=cur.brief;d.lines[0]=v.brand.value||'모아커피';d.lines[1]=v.copy.value||'오늘도 좋은 하루 보내세요';Studio.previewText($('artSample'),d);return d};
+ const sample=()=>{let d=fresh(t.id,+v.styleChoice.value);d.q=cur.q;d.size=cur.size;d.brief=cur.brief;d.lines[0]=v.brand.value||'예시상점';d.lines[1]=v.copy.value||'오늘도 좋은 하루 보내세요';Studio.previewText($('artSample'),d);return d};
  form.oninput=sample;sample();form.onsubmit=e=>{e.preventDefault();const d=sample();dial.close();Studio.open(d,editing)}
 }

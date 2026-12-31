@@ -68,7 +68,7 @@ function openSaved(){go('saved')}
 function cards(list){
  return `<div class="grid">${list.filter(available).map(id=>{
  const p=items[id];
- return `<article class="prod"><a href="#p/${id}"><div class="image">${[0,4,5,10,12].includes(id)?'<span class="flag">추천</span>':id>=30?'<span class="flag new">NEW</span>':''}<img src="${pic(id)}" alt="${p.short} 제작 예시" loading="lazy"></div><h3>${p.name}</h3><p>${p.desc}</p><strong>${quoteOnly(id)?'별도 견적':money(price(startingSpec(id)))+(approved[id].length===1?'':'~')}<small>${units(startingSpec(id))} 기준</small></strong></a>${heart(id)}</article>`
+ return `<article class="prod"><a href="#p/${id}"><div class="image">${[0,4,5,10,12].includes(id)?'<span class="flag">추천</span>':id>=30?'<span class="flag new">NEW</span>':''}<img src="${pic(id)}" alt="${p.short} 제작 예시" loading="lazy"></div><h3>${p.name}</h3><p>${p.desc}</p><strong>${quoteOnly(id)?'별도 견적':money(price(startingSpec(id)))+(approved[id].length===1?'':'~')}<small>${units(startingSpec(id))} 기준</small></strong>${typeof gpTotalNote==='function'?gpTotalNote(id):''}</a>${heart(id)}</article>`
  }).join('')}</div>`
 }
 function list(kind,idx,query){
@@ -93,7 +93,8 @@ function render(){
   history.replaceState(null,'','#list/0');kind='list';idx=0;toast(inactiveText)
  }
  headerUI(kind,idx);
- document.title=(pageLabel[kind]||'인쇄물 디자인과 견적')+' | 모아인쇄';
+ if(typeof gpHeaderUI==='function')gpHeaderUI(kind,val);
+ document.title=(pageLabel[kind]||'인쇄물 디자인과 견적')+' | 굿포트';
  if(['login','signup','guest'].includes(kind))memberPage(kind);
  else if(kind==='policy'&&Object.hasOwn(policies,val))policyPage(val);
  else if(kind==='ai')recommendPage(val);
@@ -102,6 +103,7 @@ function render(){
  else if(kind==='studio') Studio.enter(val);
  else if(kind==='collection'&&collections[idx])collection(idx,val);
  else if(kind==='templates')templatesPage();
+ else if(kind==='gp'&&typeof gpPage==='function')gpPage(val);
  else if(kind==='mine')mine();
  else if(kind==='p'&&items[idx]){
   detail(history.state?.options?.id===idx&&allowed(history.state.options)?structuredClone(history.state.options):fresh(idx));
@@ -241,7 +243,7 @@ function editorUI(){
   <input type="file" id="upload" hidden accept=".jpg,.jpeg,.png,.pdf" onchange="uploadFile(this)">
   <div id="fileinfo" class="fileinfo"></div>
   <div id="fileSizes"></div><div id="quickBox"></div>
-  <p class="helper">JPG · PNG · PDF 한 파일, 최대 20MB<br>${p.rates||p.sign?esc(fileGuide(work))+'<br>':esc(guides[work.id].file)+'<br>'}편집 중에는 이 브라우저에 저장됩니다. 1단계 데모에서는 실제 주문·전송이 진행되지 않으니 실제 고객 정보가 없는 예시 파일만 사용하세요. <a class="legalLink" href="#policy/privacy" target="_blank" rel="noopener">개인정보 처리방침 ↗</a></p>
+  <p class="helper">JPG · PNG · PDF 한 파일, 최대 20MB<br>${p.rates||p.sign?esc(fileGuide(work))+'<br>':esc(guides[work.id].file)+'<br>'}편집 중에는 이 브라우저에 저장됩니다. 통합 v2 데모에서는 실제 주문·전송이 진행되지 않으니 실제 고객 정보가 없는 예시 파일만 사용하세요. <a class="legalLink" href="#policy/privacy" target="_blank" rel="noopener">개인정보 처리방침 ↗</a></p>
   <p id="issue" role="alert"></p>
  </div>
  </div><div class="row fileFoot"><strong>${money(price(work))}</strong><div class="end"><button class="outline" id="fileOptions" onclick="backToOptions()">옵션으로</button><button id="add" class="mainbtn" onclick="addItem()">${editing<0?'장바구니 담기':'변경 내용 저장'}</button></div></div>`,true);
@@ -305,7 +307,7 @@ async function tryPhoto(){
   const blob=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.95));
   if(!blob)throw Error();
   if(epoch!==assetEpoch||!dial.open||!$('stage'))return;
-  busy=false;await uploadFile({files:[new File([blob],'모아인쇄_샘플.jpg',{type:'image/jpeg'})]});
+  busy=false;await uploadFile({files:[new File([blob],'굿포트_샘플.jpg',{type:'image/jpeg'})]});
   if(epoch+1===assetEpoch&&imageAsset&&dial.open&&$('stage'))quickStart()
  }catch{if(epoch===assetEpoch){busy=false;preview();$('issue').textContent='샘플을 열 수 없습니다.'}}
 }
@@ -337,7 +339,8 @@ async function addItem(){
 }
 function totals(list){
  const sum=amountOf(list),deliveryFee=delivery(list),bulky=list.some(d=>items[d.id]?.sign);
- return `<div class="summary"><div class="row">제작비 <span>${money(sum)}</span></div><div class="row">예상 배송비 <span>${bulky?(deliveryFee?money(deliveryFee)+' + 별도 운임':'별도 확인'):money(deliveryFee)}</span></div>${bulky?'<small>대형 출력물과 거치대 운임은 포장 크기와 수량 확인 후 안내합니다.</small>':''}<div class="row"><b>${bulky?'별도 운임 제외':'합계'}</b><strong>${money(sum+deliveryFee)}</strong></div></div>`
+ const freeShip=!bulky&&deliveryFee===0&&sum>=50000;
+ return `<div class="summary"><div class="row">제작비 <span>${money(sum)}</span></div><div class="row">예상 배송비 <span>${bulky?(deliveryFee?money(deliveryFee)+' + 별도 운임':'별도 확인'):freeShip?'무료배송 (5만 원 이상)':money(deliveryFee)}</span></div>${bulky?'<small>대형 출력물과 거치대 운임은 포장 크기와 수량 확인 후 안내합니다.</small>':''}${freeShip?'<small>5만 원 이상 무료배송 조건에 해당해요.</small>':''}<div class="row"><b>${bulky?'별도 운임 제외':'합계'}</b><strong>${money(sum+deliveryFee)}</strong></div></div>`
 }
 function lines(list,canEdit=false,showDesign=true){
  return list.map((d,i)=>{
@@ -365,7 +368,7 @@ async function reviewDesign(i,orderIndex=-1){
 }
 function removeLine(i){const next=cart.filter((d,j)=>j!==i);if(!save('cart',next))return;cart=next;editing=-1;count();showCart(false)}
 function quote(list,back=false){
- const body=`<p>모아인쇄 · ${new Date().toLocaleDateString('ko-KR')}</p>${lines(list,false,back)}${totals(list)}<p class="muted">1단계 데모용 예시 견적입니다. 실제 결제·제작 전 단가와 배송비를 확인해 주세요.</p>`;
+ const body=`<p>굿포트 · ${new Date().toLocaleDateString('ko-KR')}</p>${lines(list,false,back)}${totals(list)}<p class="muted">통합 v2 데모용 예시 견적입니다. 실제 결제·제작 전 단가와 배송비를 확인해 주세요.</p>`;
  $('print').innerHTML='<h1>인쇄 견적서</h1>'+body;
  show('인쇄 견적서',body+`<div class="actions"><button class="outline" onclick="dial.close()">돌아가기</button><button class="mainbtn" onclick="printQuote(${back})">인쇄 · PDF 저장</button></div>`)
 }
@@ -375,8 +378,8 @@ function printQuote(back){
 function guideText(){
  return `<details open><summary>어떤 상품이 적합할까요?</summary><p>첫 방문 고객에게는 명함을, 재방문 고객에게는 도장 쿠폰을 건네 보세요. 포장에는 사각 스티커를, 신메뉴 홍보에는 전단지를 추천합니다.</p></details>
  <details><summary>디자인 파일은 어떻게 준비하나요?</summary><p>선택한 규격과 가로세로 비율을 확인하고 작은 글자는 가장자리에서 안쪽에 배치하세요. 인쇄소의 재단 여백과 색상 기준을 확인해 작업하고, 여러 페이지는 순서대로 PDF 한 파일로 준비하세요.</p></details>
- <details><summary>직접 만든 시안은 어디에 저장되나요?</summary><p>디자인실에서 PNG와 PDF 시안을 내려받을 수 있습니다. 편집 내용은 이 브라우저의 내 디자인에 자동 저장됩니다. 1단계 데모에서는 주문이 저장되지 않으며, 브라우저 데이터를 지우면 기기의 편집 초안이 삭제됩니다.</p></details>
+ <details><summary>직접 만든 시안은 어디에 저장되나요?</summary><p>디자인실에서 PNG와 PDF 시안을 내려받을 수 있습니다. 편집 내용은 이 브라우저의 내 디자인에 자동 저장됩니다. 통합 v2 데모에서는 주문이 저장되지 않으며, 브라우저 데이터를 지우면 기기의 편집 초안이 삭제됩니다.</p></details>
  <details><summary>견적서는 어떻게 받나요?</summary><p>상품 상세에서 단일 견적을, 장바구니에서 합산 견적을 확인하세요. 인쇄 창에서 PDF 저장을 선택할 수 있습니다. 간편 주문 배송비는 품목과 수량별로 계산됩니다.</p></details>
- <details><summary>이전 디자인을 다시 쓸 수 있나요?</summary><p>주문 내역에서 다시 장바구니에 담은 뒤 옵션·디자인 수정을 누르면 기존 내용을 편집할 수 있습니다. 1단계 데모에서는 실제 인쇄나 결제로 이어지지 않습니다.</p></details>
+ <details><summary>이전 디자인을 다시 쓸 수 있나요?</summary><p>주문 내역에서 다시 장바구니에 담은 뒤 옵션·디자인 수정을 누르면 기존 내용을 편집할 수 있습니다. 통합 v2 데모에서는 실제 인쇄나 결제로 이어지지 않습니다.</p></details>
  <button class="mainbtn" onclick="go('list/0')">상품 둘러보기</button>`
 }
