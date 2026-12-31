@@ -1,0 +1,122 @@
+/* ===== 1단계 라이브: 데모 배지 · 3축 상황별 배너 · 통합 명함 주문창 ===== */
+#demoNotice{background:#fff1f1;border-bottom:1px solid #f2c5c5;color:#7d1414;font-size:13px}
+#demoNotice .box{display:flex;align-items:center;justify-content:center;gap:4px 12px;flex-wrap:wrap;padding:8px 0;line-height:1.45;text-align:center}
+#demoNotice b{font-weight:800;color:#c4090f;white-space:nowrap}
+#demoNotice span{color:#754848}
+
+/* 3축 상황별 진입 배너 */
+.situations{margin:28px auto 40px}
+.sitHead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:13px}
+.sitHead h2{font-size:23px;font-weight:750;letter-spacing:-.05em;color:#0e0f10}
+.sitHead p{font-size:14px;color:var(--muted)}
+.sitGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sitCard{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;min-height:156px;padding:19px 20px 16px;border-radius:16px;border:1px solid transparent;text-align:left;font-weight:400;overflow:hidden;transition:transform .18s,box-shadow .18s}
+.sitCard:hover{transform:translateY(-2px);box-shadow:0 12px 26px #16305a1c;color:inherit}
+.sitCard .sitNo{position:absolute;right:16px;top:12px;font:800 30px/1 'Arial Narrow',Arial,sans-serif;letter-spacing:0;opacity:.2;font-style:normal}
+.sitBrand{align-self:flex-start;display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:20px;background:#ffffffd9;letter-spacing:-.02em}
+.sitCard h3{font-size:21px;font-weight:800;letter-spacing:-.05em;margin-top:5px}
+.sitCard p{font-size:14px;line-height:1.55;color:#4d5466;word-break:keep-all}
+.sitCard .sitGo{margin-top:auto;padding-top:11px;font-size:14px;font-weight:700;color:#1f4f97}
+.sitOpen{background:linear-gradient(135deg,#e8f3ff,#f5faff)}
+.sitDelivery{background:linear-gradient(135deg,#e7f6ec,#f5fbf7)}
+.sitDelivery .sitGo{color:#1c6b3b}
+.sitMonthly{background:linear-gradient(135deg,#fff2db,#fffaf1)}
+.sitMonthly .sitGo{color:#8a5a0b}
+
+/* 통합 명함 주문창 (홈 · 컬렉션 섹션) */
+.cardOrder{margin:0 auto 44px;padding:24px 26px 20px;border:1px solid #e2e7f0;border-radius:20px;background:linear-gradient(180deg,#fbfcff,#f3f7ff)}
+.cardOrderHead{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.cardEyebrow{display:inline-block;font-size:12px;font-weight:700;color:#1f4f97;background:#e3eefc;border-radius:20px;padding:3px 10px;margin-bottom:7px;letter-spacing:-.02em}
+.cardOrderHead h2{font-size:23px;font-weight:750;letter-spacing:-.05em}
+.cardOrderHead p{font-size:14px;color:var(--muted);margin-top:4px}
+.cardOpen{flex:none;font-weight:650}
+.cardTiers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.cardTier{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;padding:15px 14px 13px;border-radius:14px;border:1.5px solid #dde3ee;background:white;width:100%;transition:border-color .15s,transform .15s}
+.cardTier:hover{border-color:#9db8e8;transform:translateY(-2px);color:inherit}
+.cardTier b{font-size:19px;font-weight:800;letter-spacing:-.04em}
+.cardTier em{font-style:normal;font-size:12px;font-weight:700;color:#1f4f97}
+.cardTier strong{font-size:18px;font-weight:800;margin-top:3px;color:#111;letter-spacing:-.03em}
+.cardTier small{font-size:12px;color:var(--muted)}
+.cardTier.best{border-color:#f2b0b0;background:#fff7f6}
+.cardTier.best em,.cardTier.best strong{color:#c4090f}
+.cardNote{font-size:13px;color:#5a6072;line-height:1.6;margin-top:12px}
+.cardNote b{color:#222;font-weight:700}
+
+/* 통합 명함 주문창 (모달) */
+.cardWin{display:grid;gap:15px}
+.cardWin .cardTier{padding:12px 11px 11px}
+.cardWin .cardTier b{font-size:16px}
+.cardWin .cardTier strong{font-size:16px}
+.cardWin .cardTier[aria-pressed=true]{border-color:var(--brand);background:#f3f8ff;box-shadow:inset 0 0 0 1px var(--brand);color:inherit}
+.cardWin .cardTier.best[aria-pressed=true]{border-color:#c4090f;box-shadow:inset 0 0 0 1px #c4090f;background:#fff7f6}
+.cardOpts{display:grid;gap:10px}
+.cardOpt{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:start}
+.cardOptLabel{font-size:13px;font-weight:700;color:#41485a;padding-top:8px}
+.cardChips{display:flex;flex-wrap:wrap;gap:7px}
+.cardChips button{padding:8px 13px;border-radius:10px;border:1.5px solid #dde3ee;background:white;font-size:14px;font-weight:600}
+.cardChips button[aria-pressed=true]{border-color:var(--brand);background:#f3f8ff;color:#1f4f97;box-shadow:inset 0 0 0 1px var(--brand)}
+.cardChips button:disabled{opacity:1;color:#454b5c}
+.cardPrice{padding:15px 16px;border-radius:13px;background:#f5f8fe;border:1px solid #e1e8f4;display:grid;gap:4px}
+.cardPrice>div{display:flex;justify-content:space-between;align-items:center;gap:6px 12px;flex-wrap:wrap}
+.cardPrice span{font-size:14px;color:#464d60}
+.cardPrice strong{font-size:25px;font-weight:850;color:#111;letter-spacing:-.04em}
+.cardPrice p{font-size:13px;color:#4a5166}
+.cardPrice small{font-size:12.5px;color:#666d80}
+.cardNudge{padding:12px 14px;border-radius:12px;background:#fff6e6;border:1px solid #f4d9a8;color:#6c4700;font-size:14px;font-weight:650;line-height:1.5;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cardNudge button{padding:7px 12px;border-radius:9px;background:#111;color:#fff;font-size:13px;font-weight:700;flex:none}
+.cardActions{display:flex;gap:8px;flex-wrap:wrap}
+.cardActions .mainbtn{flex:1;min-height:46px;font-size:16px}
+.cardActions .outline{flex:none;min-width:86px}
+
+/* 상품 상세 안의 통합 명함 주문창 바로가기 */
+.cardInline{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:12px 14px;margin:6px 0 8px;border-radius:12px;border:1px solid #d6e2f6;background:#f3f8ff}
+.cardInline:hover{color:inherit;border-color:#9db8e8}
+.cardInline span{display:grid;gap:2px;min-width:0}
+.cardInline b{font-size:14px;letter-spacing:-.03em}
+.cardInline small{font-size:12px;color:#5c6478;line-height:1.5}
+.cardInline em{font-style:normal;font-size:13px;font-weight:700;color:#1f4f97;white-space:nowrap}
+
+/* 상황별 안내 모달 · 데모 안내 */
+.sitSheet{display:grid;gap:12px;font-size:15px;line-height:1.7;color:#333a4a}
+.sitSheetList{display:grid;gap:8px}
+.sitSheetList a,.sitSheetList button{display:block;text-align:center;padding:12px 14px;border-radius:11px;font-weight:650}
+.sitSheetBadge,.demoNoticeBox{padding:12px 14px;border-radius:12px;background:#fff4f4;border:1px solid #f0c9c9;color:#7a1414;font-size:13.5px;line-height:1.6}
+.demoNoticeBox{display:grid;gap:10px}
+.demoNoticeBox b{color:#c4090f}
+.demoNoticeBox .routeList{margin-bottom:0}
+.demoNotice{display:grid;gap:12px;font-size:15px;line-height:1.7}
+.demoNotice .routeList{margin-bottom:0}
+ul.sitSheetList{padding-left:18px;list-style:disc;display:block}
+ul.sitSheetList li{font-size:14px;color:#464d60;margin:3px 0}
+
+@media(max-width:900px){
+ .sitGrid{grid-template-columns:1fr;gap:10px}
+ .sitCard{min-height:0}
+ .cardTiers{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .cardWin .cardTiers{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ #demoNotice{font-size:12px}
+ .sitHead{flex-direction:column;gap:1px}
+ .sitHead h2{font-size:20px}
+ .sitHead p{font-size:13px}
+ .sitCard{padding:15px 16px 13px}
+ .sitCard h3{font-size:19px}
+ .cardOrder{padding:17px 15px 15px;border-radius:15px}
+ .cardOrderHead{align-items:flex-start}
+ .cardOrderHead h2{font-size:20px}
+ .cardTiers{display:flex;overflow-x:auto;gap:8px;padding:2px 2px 5px;scrollbar-width:none}
+ .cardTier{flex:0 0 31%;min-width:104px;padding:11px 10px 10px}
+ .cardWin .cardTiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;overflow:visible;padding:0}
+ .cardWin .cardTier{min-width:0;padding:10px 9px 9px}
+ .cardWin .cardTier em{font-size:11px}
+ .cardWin .cardTier small{font-size:11px}
+ .cardTier b,.cardWin .cardTier b{font-size:15px}
+ .cardTier strong,.cardWin .cardTier strong{font-size:15px}
+ .cardOpt{grid-template-columns:48px 1fr;gap:7px}
+ .cardOptLabel{font-size:12px;padding-top:7px}
+ .cardChips button{padding:7px 10px;font-size:13px}
+ .cardPrice strong{font-size:22px}
+ .cardActions .mainbtn,.cardActions .outline{flex:1 1 100%}
+ .cardInline{flex-direction:column;align-items:flex-start;gap:4px}
+}

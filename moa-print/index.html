@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>모아인쇄 | 명함부터 포스터까지 간편 주문</title>
+<meta name="description" content="모아인쇄에서 명함, 쿠폰, 전단지, 포스터, 현수막, PET 배너, 시트지, 아크릴 안내판, 폼보드, 스티커, 초대장과 봉투를 비교하고 디자인 시안을 만들어 예상 견적을 확인하세요.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="store.css">
+<link rel="stylesheet" href="easy.css"><link rel="stylesheet" href="sizes.css"><link rel="stylesheet" href="recommend.css"><link rel="stylesheet" href="member.css">
+<link rel="stylesheet" href="product-guide.css">
+<link rel="stylesheet" href="policies.css">
+<link rel="stylesheet" href="installation.css">
+<link rel="stylesheet" href="moa-live.css">
+</head>
+<body>
+<div id="demoNotice" role="note"><div class="box"><b>[1단계 데모 · 실제 결제/발주 미연결]</b><span>상품·가격·디자인·견적을 미리 확인하는 1단계 데모입니다. 결제·주문 저장·인쇄 발주는 정식 오픈 후 연결됩니다.</span></div></div>
+<header id="store">
+<div class="utility box"><div><a href="#studio">모아 디자인실</a><i></i><a href="#templates">디자인 템플릿</a><i></i><a href="#guide">인쇄 가이드</a><i></i><a href="#install">설치 가이드</a></div>
+<div class="shopTools"><a class="adminLink" href="#admin" hidden>발주 관리</a><a class="auxLink" href="#list/0">전체 상품</a><button class="auxLink" onclick="helpDesk()">헬프센터 ﹀</button><button onclick="orderMenu()">주문/견적 ﹀</button><a class="auxLink" href="#saved">찜한 상품</a><a href="#mine">마이페이지</a><span id="memberNav"><a href="#login">로그인</a><a href="#signup">회원가입</a></span></div></div>
+<div class="bar box">
+<a class="logo" href="#home" aria-label="모아인쇄 홈"><span>MOA</span>PRINT</a>
+<div id="primary"><a href="#home">홈</a><a href="#easy">간편 주문</a><a href="#edit">간편 편집</a><a href="#studio">디자인실</a><a href="#ai" class="aiNav"><span aria-hidden="true">✦</span> AI 추천</a></div>
+<form role="search" id="search"><input id="query" aria-label="상품 검색" placeholder="업종 또는 상품으로 검색해보세요! (카페 등)" type="search" maxlength="60" autocomplete="off"><button aria-label="검색" data-icon="search"></button><div id="suggestions" hidden></div></form>
+<div class="tools"><button onclick="historyPage()" data-icon="truck">주문/배송</button><button onclick="basket()" data-icon="cart">장바구니<b id="counter" hidden></b></button></div>
+</div>
+<nav class="box" id="nav"></nav>
+<div id="mega" hidden></div>
+</header>
+<main id="main" class="box"></main>
+<footer id="storeEnd"><div class="box"><div class="footLinks"><a class="adminLink" href="#admin" hidden>발주 관리</a><a href="#list/0">전체 상품</a><a href="#guide">제작 가이드</a><a href="#install">설치 가이드</a><a href="#templates">무료 템플릿</a><button onclick="orderMenu()">견적서</button><a href="#orders">주문 내역</a><a href="#mine">마이페이지</a>
+<a href="#policy/seller">사업자 정보</a><a href="#policy/terms">이용약관</a>
+<a href="#policy/privacy" class="privacyLink">개인정보 처리방침</a><a href="#policy/returns">취소·교환·환불</a></div>
+<div class="footGrid"><div>
+<strong>모아인쇄</strong>
+<p>상호 [정식 오픈 전 검수용 데모] 　대표 [정식 오픈 전 검수용 데모]</p>
+<p>사업자등록번호 [정식 오픈 전 검수용 데모]</p>
+<p>통신판매업 신고 [정식 오픈 전 검수용 데모]</p>
+<p>주소 [정식 오픈 전 검수용 데모]</p>
+</div><div><strong>모아인쇄 고객센터</strong>
+<p>전화 [정식 오픈 전 검수용 데모] · 10:00~17:00</p>
+<p>이메일 [정식 오픈 전 검수용 데모]</p>
+<button class="outline" onclick="helpDesk()">자주 묻는 질문</button></div></div>
+<p class="trialLine"><b>[1단계 데모 · 실제 결제/발주 미연결]</b> · 상품 가격과 배송비는 예시입니다. 실제 결제, 인쇄, 배송은 진행되지 않습니다. 회원·주문 저장은 정식 오픈 후 연결됩니다.</p>
+</div></footer>
+<button id="support" onclick="helpDesk()">제작 문의 <b>?</b></button>
+<dialog id="modal" aria-labelledby="title"></dialog>
+<aside id="toast" role="status"></aside>
+<div id="print"></div>
+<script src="order-notice.js"></script><script src="policies.js"></script>
+<script src="approved.js"></script>
+<script src="installation.js"></script>
+<script src="details.js"></script>
+<script src="shop.js"></script>
+<script src="catalog.js"></script>
+<script src="store.js"></script>
+<script src="config.js"></script><script src="easy.js"></script><script src="orders.js"></script><script src="sizes.js"></script><script src="recommend.js"></script><script src="member.js"></script><script src="product-guide.js"></script><script src="moa-live.js"></script><script src="studio.js"></script>
+</body></html>

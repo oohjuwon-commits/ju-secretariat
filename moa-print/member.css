@@ -1,0 +1,60 @@
+.utility .shopTools{gap:15px}
+.utility .shopTools,#store .shopTools button{font-size:13px;color:#4b5260}
+#memberNav,.memberLinks,.memberButtons,.memberFoot,.memberSummary{display:flex;align-items:center;gap:14px}
+#memberNav{border-left:1px solid #ddd;padding-left:15px;font-weight:700;color:var(--ink)}
+#memberNav a[href="#signup"],#memberNav a:hover,.buyerM a,.memberLinks a:hover{color:var(--brand)}
+.memberPage{width:min(100%,450px);text-align:center;margin:48px auto 84px;word-break:keep-all}
+.memberPage h1{font-size:32px;letter-spacing:-.055em}
+.memberPage>p,.memberSummary p{color:var(--muted);margin:10px 0 26px;font-size:16px}
+.memberPage .mainbtn{width:100%;min-height:51px;font-size:17px;display:flex;align-items:center;justify-content:center}
+.memberLinks,.memberFoot{margin:20px 0;justify-content:center;font-size:15px}
+.memberLinks a+a,.memberFoot a+a{border-left:1px solid var(--line);padding-left:14px}
+.memberFoot{font-size:14px;color:var(--muted)}
+.comingM{margin:34px 0 24px;padding:22px 12px;border-radius:16px;background:#f6f7fa}
+.comingM h2{font-size:17px}
+.comingM small{color:#576075;margin-left:4px;font-weight:500}
+.comingM ul{display:flex;justify-content:space-around;list-style:none;padding:0;margin:20px 0 0}
+.comingM li{font-size:14px;color:#444d5b}
+.comingM li b{display:grid;place-items:center;margin:auto auto 6px;width:44px;height:44px;border-radius:50%;font:bold 21px Arial;background:white;color:#31548a}
+.comingM .kakaoM{background:#ffe73d;color:#3c2119}
+.comingM .naverM{background:#098b44;color:white}
+#joinM fieldset{border:0;margin:0;padding:0;min-width:0;display:grid;gap:16px}
+#joinM .joinChoice{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#joinM .joinChoice label{display:flex;align-items:center;justify-content:center;gap:9px;padding:14px 5px;cursor:pointer;border:1px solid var(--line);border-radius:10px;font-size:16px}
+#joinM .joinChoice label:has(:checked){background:var(--tint);border-color:var(--brand);color:#be1120}
+#joinM .joinChoice input{width:17px;height:17px;margin:0;accent-color:var(--brand)}
+#joinM .approve{display:flex;gap:10px;font-weight:500;font-size:14px}
+#memberHint{margin-top:-5px}
+#bizM label+label{margin-top:14px}
+#joinM small,#guestResult{font-size:15px;color:#be1426}
+#joinM small:empty,#guestResult:empty{display:none}
+#guestResult:has(b){color:var(--ink);background:#f5f6fa;padding:16px;border-radius:12px}
+.memberSummary,.buyerM{background:#f5f6f9;border-radius:14px;padding:20px;margin-bottom:20px}
+.memberSummary{justify-content:space-between;flex-wrap:wrap}
+.memberSummary h2{font-size:20px}
+.memberSummary p,.buyerM p{margin:5px 0;font-size:15px}
+.memberButtons{gap:10px;flex-wrap:wrap}
+.memberButtons a{background:white}
+#invoiceM{margin-top:14px}
+.orderKind{font-size:14px;font-weight:650;color:#ac1522;margin:6px 0}
+#memberNav a,.shopTools button,.shopTools>a{white-space:nowrap}
+@media(max-width:1030px){
+ .utility>div+div.shopTools{gap:10px}
+ .utility>div:first-child{display:none}
+ .utility{justify-content:flex-end}
+}
+@media(max-width:680px){
+ #store .utility .shopTools .auxLink{display:none}
+ .utility>div+div.shopTools{justify-content:flex-end;gap:12px}
+ #memberNav{padding-left:12px;gap:12px}
+ .memberPage{margin:28px auto 60px}
+ .memberPage h1{font-size:27px}
+ .memberPage>p{font-size:15px}
+ .memberSummary{padding:16px}
+}
+@media(max-width:520px){
+ #store .utility .shopTools .adminLink{display:none}
+ .utility .shopTools,#store .shopTools button{font-size:12px}
+ .utility>div+div.shopTools{justify-content:space-between;gap:5px}
+ #memberNav{padding-left:9px;gap:10px}
+}

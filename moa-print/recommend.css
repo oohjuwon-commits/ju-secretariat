@@ -1,0 +1,79 @@
+#primary .aiNav:after{display:none}
+.aiNav span,.ideasIntro strong{color:var(--brand)}
+#store[data-view="ai"] #primary a[href="#easy"]{color:inherit}
+a.reco{background:#fff2f3;color:#b2172b;justify-content:center;font-weight:700;gap:8px}
+.ideas{max-width:1120px;margin:auto;padding:42px 0 72px;word-break:keep-all}
+.ideasIntro{text-align:center}
+.ideasIntro strong{display:inline-flex;align-items:center;gap:6px;font-size:18px}
+.ideasIntro small{font-size:13px;padding:2px 9px;border-radius:12px;background:var(--tint)}
+.ideas h1{font-size:clamp(28px,3vw,38px);letter-spacing:-.065em;line-height:1.3;margin:10px 0}
+.ideas p{color:var(--muted);font-size:16px}
+.ideaTopics{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:24px auto 40px}
+.ideaTopics button,.ideaActions button{border:1px solid #d8dce2;min-height:44px;border-radius:10px;font-size:16px}
+.ideaTopics button{border-radius:24px;padding:8px 22px}
+.ideaTopics button:hover,.ideaActions button:hover{border-color:var(--brand)}
+.ideaTopics button[aria-pressed=true]{background:var(--brand);color:white;border-color:var(--brand)}
+.ideasHead,.ideaSum,.ideaPrice{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ideasHead{margin-bottom:16px}
+.ideasHead a{font-size:15px;text-decoration:underline;text-underline-offset:4px}
+.ideas h2{font-size:24px;letter-spacing:-.05em}
+.ideaProducts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.ideaProducts article{display:flex;flex-direction:column;min-width:0}
+.ideaImage{width:100%;aspect-ratio:1.85;border-radius:15px;background:#f5f6f8;overflow:hidden;display:block}
+.ideaImage img{width:100%;height:100%;object-fit:cover}
+.ideaProducts h3{font-size:21px;margin:14px 0 4px;letter-spacing:-.05em}
+.ideaProducts article p{flex:1}
+.ideaPrice{margin:16px 0 12px;color:#4a5565;font-size:14px}
+.ideaPrice strong,.ideaSum strong{color:var(--ink);font-size:21px}
+.ideaActions{display:flex;gap:8px}
+.ideaActions button{flex:1}
+.ideaActions button:last-child{color:white;background:#1c2434;border-color:#1c2434}
+.ideaActions button:last-child:hover{background:var(--brand);border-color:var(--brand)}
+.ideaSum{margin-top:34px;background:#f5f6f9;padding:20px 26px;border-radius:14px;font-size:18px}
+.ideaSum strong{color:var(--brand);font-size:25px}
+.ideaSum p{font-size:15px;margin-top:3px}
+.ideas .ideaNote{font-size:14px;margin-top:12px}
+@media(max-width:1090px){
+ #store .bar{gap:12px}
+ .ideaTopics button{padding:8px 14px}
+ .ideaProducts{gap:17px}
+ .ideaPrice{flex-direction:column;align-items:flex-start;gap:2px}
+}
+@media(max-width:920px){
+ #store #primary a:first-child{display:none}
+ .ideaTopics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:560px}
+ .ideaTopics button{padding:6px 2px;font-size:15px}
+}
+@media(max-width:760px){
+ .ideas{padding:25px 0 42px}
+ .ideasIntro p{max-width:360px;font-size:15px;margin:auto}
+ .ideaTopics{gap:6px;margin:18px auto 26px}
+ .ideaTopics button{font-size:14px;border-radius:10px}
+ .ideasHead{margin-bottom:4px}
+ .ideasHead h2{font-size:19px}
+ .ideasHead a{font-size:14px}
+ .ideaProducts{display:block}
+ .ideaProducts article{display:grid;grid-template-columns:30% 1fr;gap:5px 14px;padding:19px 0;border-bottom:1px solid var(--line)}
+ .ideaImage{aspect-ratio:1;grid-row:1/4;align-self:start;border-radius:12px}
+ .ideaProducts h3{font-size:18px;margin:0}
+ .ideaProducts article p{font-size:15px}
+ .ideaPrice{margin:0;font-size:14px}
+ .ideaPrice strong{font-size:18px}
+ .ideaActions{grid-column:1/-1;margin-top:7px}
+ .ideaSum{margin-top:20px;padding:16px}
+ .ideaSum strong{font-size:22px}
+}
+@media(max-width:540px){
+ #store .bar{gap:5px}
+ .aiNav span{display:none}
+}
+@media(min-width:376px) and (max-width:460px){#store #primary a{font-size:12px}#store .logo{font-size:17px;gap:2px}#store .tools{gap:6px}}
+@media(max-width:375px){
+ #store #primary a[href="#studio"]{display:none}
+ #store #primary a[href="#edit"]:after{display:inline-block}
+}
+@media(max-width:350px){
+ #store #primary{gap:3px}
+ #store .tools{gap:3px}
+ .ideaTopics button{font-size:13px}
+}

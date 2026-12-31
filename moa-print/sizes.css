@@ -1,0 +1,134 @@
+.formatHome{padding:40px 0 56px}
+.formatHead,.formatHead label,.formatTabs,.formatCard>div,.formatCard button,.noFormat,.editSizes>div,.editSizes strong,.editSizes button{display:flex;align-items:center}
+.formatHead{justify-content:space-between;gap:20px}
+.formatHead h1{font-size:34px;letter-spacing:-.06em}
+.formatHead p{color:#5f6876;font-size:16px;margin-top:6px}
+.formatHead label{border-radius:12px;background:#f4f5f7;padding:10px 14px;gap:10px;max-width:330px;width:100%}
+.formatHead label:focus-within{box-shadow:0 0 0 2px var(--brand)}
+.formatHead input{border:none;padding:4px;font-size:16px;outline:0;background:none;min-width:0}
+.formatHead svg{width:20px;height:20px;flex:none}
+.formatTabs{gap:8px;overflow:auto;padding:26px 0 22px;scrollbar-width:thin}
+.formatTabs button{font-size:15px;white-space:nowrap;font-weight:650;border-radius:30px;background:#f3f4f6;color:#505869;padding:10px 17px}
+.formatTabs [aria-pressed=true]{background:#1b202c;color:white}
+#formatResults{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;align-items:stretch}
+.formatCard{padding:17px 18px 10px;border:1px solid #e1e4ea;border-radius:16px;min-width:0}
+.formatCard>div{gap:14px;margin-bottom:14px}
+.formatCard img{width:64px;height:64px;object-fit:cover;border-radius:11px}
+.formatCard h2{font-size:18px;line-height:1.35;word-break:keep-all;letter-spacing:-.05em}
+.formatCard small{font-size:13px;color:#6a7180;display:block;margin-top:4px}
+.formatCard button{width:100%;padding:13px 3px;border-top:1px solid #eef0f4;justify-content:flex-start;font-size:15px;gap:8px;font-variant-numeric:tabular-nums}
+.formatCard button svg{height:15px;width:15px;flex:none;color:#8992a3;margin-left:auto}
+.formatCard button b{min-width:39px;text-align:left}
+.formatCard button:hover,.formatCard button:focus-visible{color:var(--brand);background:#fff6f6}
+.formatCard:focus-within,.formatCard:hover{border-color:#ed8a96}
+.sheetIcon{width:23px;height:23px;display:grid;place-items:center;flex:none}
+.sheetIcon i{border:1.5px solid currentColor;background:#f0f3fa;color:#73849e;border-radius:2px}
+button[aria-pressed=true] .sheetIcon i,button:hover .sheetIcon i{color:var(--brand);background:white}
+.noFormat{flex-wrap:wrap;gap:12px;grid-column:1/-1;padding:40px 0}
+.editSizes{margin-top:16px;padding:14px;border:1px solid #e5e6eb;border-radius:12px;background:#fafbfc}
+.editSizes>div{flex-wrap:wrap;gap:7px}
+.editSizes strong{font-size:15px;gap:6px;margin-bottom:10px}
+.editSizes svg{width:17px;height:17px}
+.editSizes button{flex:1 0 auto;border-radius:8px;background:white;gap:6px;padding:9px 10px;border:1px solid #d8dbe1;font-size:14px;font-weight:600;justify-content:center}
+.editSizes button:hover,.editSizes button[aria-pressed=true]{color:var(--brand);background:var(--tint);border-color:var(--brand)}
+#fileSizes .editSizes{margin:0}
+#fileSizes:empty{display:none}
+#desk .buyS{background:var(--brand)}
+#desk .buyS:hover{background:#b51024}
+#desk #spec{min-width:0}
+#desk #spec select{min-width:0;max-width:39%;font-size:13px}
+#desk #spec select[aria-label="작업 크기"]{font-weight:700;color:#b01428;border-color:#f6cbd2;background-color:#fff7f8}
+#desk.fileDesk #spec span{flex:1;min-width:20px}
+#desk.fileDesk #spec select{max-width:55%}
+#desk .emptyCanvas{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-flow:column;gap:12px;color:#535f73;pointer-events:none;overflow:hidden;container-type:size}
+#desk .emptyCanvas strong{font-size:clamp(13px,6cqw,23px);letter-spacing:-.04em}
+#desk .emptyCanvas div{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+#desk .emptyCanvas button{pointer-events:auto;border:1px solid #e4e6ed;background:#f6f7fb;padding:8px 12px;font-size:14px;font-weight:600;color:#343c4c}
+#desk .emptyCanvas button:hover{color:var(--brand);background:var(--tint)}
+#desk #pagesS .sideS{font-weight:700;background:#f1f3f6;color:#566173;padding:6px 13px}
+#desk #pagesS .sideS.on{background:var(--tint);color:var(--brand)}
+@container (max-height:95px){#desk .emptyCanvas strong{display:none}}
+@container (max-width:180px){#desk .emptyCanvas strong{display:none}#desk .emptyCanvas div{flex-direction:column}}
+@media(min-width:781px) and (max-width:1080px){#store #primary>button{display:none}}
+@media(max-width:1120px){#formatResults{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}}
+@media(max-width:870px){#formatResults{grid-template-columns:repeat(2,minmax(0,1fr))}.formatCard{padding:13px}.formatHead h1{font-size:28px}.formatHead p{font-size:14px}.formatHead label{max-width:245px}}
+@media(max-width:700px){#store #primary a:first-child{display:none}.formatHead{display:block}.formatHead label{max-width:none;margin-top:18px}.formatHome{padding-top:24px}.formatTabs{padding:15px 0}.formatTabs button{font-size:14px;padding:9px 13px}#formatResults{gap:12px}.formatCard img{width:48px;height:48px}.formatCard h2{font-size:16px}.formatCard>div{gap:10px}.formatCard button{font-size:14px;gap:5px}.formatCard button b{min-width:30px}.formatCard small{font-size:12px}}
+@media(max-width:540px){#formatResults{grid-template-columns:1fr}.formatCard>div{margin-bottom:8px}.formatCard button{font-size:15px;gap:10px}.formatCard button b{min-width:44px}.formatCard button span{margin-left:auto}.formatCard button svg{margin-left:0}.formatCard{padding:14px 16px 4px}#primary a{font-size:13px}#store #primary a:after{margin-left:4px}#primary{gap:4px}#desk #spec select{font-size:12px;padding-right:17px;background-position:calc(100% - 12px) 50%,calc(100% - 7px) 50%}#desk #spec select:first-child{max-width:31%}}
+@media(max-width:360px){#store #primary a[href="#studio"]{display:none}#store #primary a[href="#edit"]:after{display:none}}
+
+#desk .emptyCanvas[hidden]{display:none}.workS{grid-template-columns:minmax(0,1fr)}
+.formatTabs button{flex:none}
+#store[data-view="edit"] #primary a[href="#easy"]{color:inherit}
+@media(max-width:870px){
+ .formatTabs{flex-wrap:wrap;gap:6px}
+ .formatTabs button{font-size:13px;padding:7px 11px}
+ #desk .workS{min-height:0}
+}
+@media(max-width:420px){
+ #store .logo{font-size:17px;gap:2px}
+ #store #primary a{font-size:12px}
+ #store .bar{gap:5px}
+ #store .tools{gap:7px}
+ #desk .topS{gap:0;padding:0 4px}
+ #desk .topS a{font-size:13px;margin:0}
+ #desk .topS button{padding:5px}
+ #desk #spec select{max-width:43%;font-size:11px}
+ #desk #spec select[aria-label="인쇄 상품"]{max-width:29%}
+ #desk #spec button{padding:3px}
+ #desk #pagesS button{font-size:12px}
+}
+
+.presetPanel{margin:16px 0 0;border-top:1px solid #292f37;padding-top:15px}
+.presetPanel>div:first-child{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.presetPanel small{color:#68707c;font-weight:500;font-size:13px}
+.presetGrid{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:9px}
+.presetGrid button{position:relative;flex-direction:column;padding:12px 3px 10px;gap:1px;border-radius:11px;border:1px solid #dee1e6;background:#fff}
+.presetGrid button strong{font-size:15px;line-height:1.5;font-weight:750;letter-spacing:-.035em}
+.presetGrid button:hover{border-color:#ec858d;background:#fffbfb}
+.presetGrid button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--brand);background:#fff5f5;color:#ce1427;border-color:var(--brand)}
+.presetGrid button[aria-pressed=true] small{color:inherit}
+.presetGrid button[aria-pressed=true]:before{content:"✓";position:absolute;right:7px;top:7px;width:17px;border-radius:50%;background:var(--brand);color:#fff;font-size:12px;line-height:17px}
+.presetShape{height:36px;display:flex;align-items:center;gap:4px;color:#596271;font-size:12px;margin-bottom:5px}
+.presetShape i{background:#f1f3f7;border:1.5px solid #848c9b;border-radius:2px}
+[aria-pressed=true]>.presetShape{color:inherit}
+[aria-pressed=true]>.presetShape i{background:#ffdee2;border-color:currentColor}
+.choice #options{border-top:none;margin-top:0;padding:15px 0 8px}
+.choice .fixedStart,.fastInfo .fixedStart{width:100%;min-height:48px;gap:8px;font-size:16px}
+.choice .fixedStart{margin-top:16px}
+.fixedStart svg{width:19px;height:19px}
+.fixedStart:hover{background:#bd1023}
+#desk .lockedProduct{display:flex;gap:10px;align-items:center;min-width:0}
+#desk .lockedProduct b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+#desk #spec .lockedProduct button,#desk #spec .lockedProduct strong{display:inline-flex;gap:6px;align-items:center;font-weight:700;white-space:nowrap;padding:6px 10px;border-radius:7px;color:#bd1427;background:#fff5f5;border:1px solid #ffd4d8;flex:none}
+#desk #spec .lockedProduct svg{height:15px;width:15px}
+#desk #spec .lockedProduct button:hover{border-color:var(--brand)}
+#desk.fileDesk #spec span{min-width:0}
+#modal .presetPanel{border:none;padding:0;margin:0 0 14px}
+#modal .presetPanel+p{font-size:14px;color:var(--muted);word-break:keep-all}
+#modal .orderStamp{border-radius:8px;background:#f5f6f8;padding:10px;font-weight:700;text-align:center}
+#modal .orderStamp strong{color:var(--brand);margin-left:8px}
+#modal .offerS .orderStamp{font-size:15px}
+@media(max-width:480px){
+ .presetGrid{gap:6px}
+ .presetGrid button strong{font-size:13px}
+ .presetPanel small{font-size:12px}
+ .presetGrid button[aria-pressed=true]:before{top:5px;right:5px;font-size:10px;width:14px;line-height:14px}
+ #desk .lockedProduct{gap:5px}
+ #desk .lockedProduct b{font-size:12px}
+ #desk #spec .lockedProduct button,#desk #spec .lockedProduct strong{font-size:12px;gap:3px;padding:5px}
+}
+
+.fastTiles .sizeCount{display:inline-block;color:#be1124;background:#fff1f2;border-radius:6px;font-size:12px;letter-spacing:-.02em;padding:3px 7px;vertical-align:middle}
+#fastPicker{margin:0 0 22px}
+.fastInfo .specs{margin:10px 0 16px;padding-bottom:12px;border-bottom:none}
+.presetGrid.wrapSizes{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}
+.presetGrid.pricedSizes button{gap:2px;min-width:0;padding:10px 2px}
+.pricedSizes button small{font-size:12px;line-height:1.4;word-break:keep-all}
+.pricedSizes .presetShape{margin:0;height:35px}
+.pricedSizes strong{white-space:nowrap}
+@media(max-width:510px),(min-width:761px) and (max-width:940px){
+ .pricedSizes button small{font-size:11px;letter-spacing:-.045em;max-width:85px}
+ .pricedSizes button strong{font-size:clamp(11px,3.1vw,13px)}
+ .pricedSizes .presetShape{height:44px;gap:2px;margin-top:4px}
+ .pricedSizes .presetShape i{transform:scale(.8)}
+}
