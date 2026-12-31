@@ -108,9 +108,9 @@ function situationSheet(key){
   <div class="sitSheetList">
    <a class="outline" href="#p/37" onclick="dial.close()">배달 포장 스티커 보기 →</a>
    <a class="outline" href="#ai/cafe" onclick="dial.close()">카페·배달 추천 보기 →</a>
-   <a class="outline" href="https://goodpulp.co.kr" target="_blank" rel="noopener noreferrer">굿펄프에서 용기 보기 ↗</a>
+   <a class="outline" href="https://smartstore.naver.com/goodpulp" target="_blank" rel="noopener noreferrer">굿펄프 스마트스토어에서 용기 보기 ↗</a>
   </div>
-  <small>굿펄프 사이트는 새 창에서 열립니다. 모아인쇄에서는 스티커·엽서·쿠폰을 주문할 수 있어요.</small>
+  <small>굿펄프 스마트스토어는 새 창에서 열립니다. 모아인쇄에서는 스티커·엽서·쿠폰을 주문할 수 있어요.</small>
  </div>`);
  if(key==='monthly')return show('매달 홍보 맡기기 · 굿포트 연동 안내',`<div class="sitSheet">
   <p><b>굿포트(GOODPORT)</b>는 소상공인 사장님의 AI 콘텐츠·SNS 운영과 홍보물 제작을 매달 챙겨 드리는 구독형 서비스예요. 모아인쇄의 명함·전단지·스티커와 연결해 <b>매달 필요한 홍보물까지 한 번에</b> 챙길 수 있도록 준비하고 있어요.</p>
