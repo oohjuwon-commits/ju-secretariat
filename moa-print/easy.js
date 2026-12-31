@@ -131,6 +131,7 @@ function matchOrder(raw){
  const rates=p.sizeRates[index];
  const m=num.at(-1)||q.match(/(\d+)(천|백|만)?(?=부탁|해줘|만들|제작|주문|인쇄|필요|원해|정도)/);
  const qty=m?Number(m[1])*({만:10000,천:1000,백:100}[m[2]]||1):rates[0][0];
+ if(p&&p.id===36&&!dims.length&&!sheets.length&&[100,200].includes(qty)&&!/무광|코팅|86|52/.test(q)){const opt={id:0,size:0,material:0,finish:/양면/.test(q)?1:0,q:qty===100?0:1};if(allowed(opt)){dial.close();history.pushState({options:opt},'','#p/0');render();return}}
  const slot=rates.findIndex(r=>r[0]===qty);
  let wrong=!p||found.length!==1||slot<0||/원형|동그|방수|투명|도무송|고급|금박|은박|특수|무광|유포|세로명함|박스|[ab][0-9](?!\d)/.test(q)||(/단면/.test(q)&&[36,38].includes(p.id))||(/양면/.test(q)&&[37,39].includes(p.id))||(/코팅/.test(q.replace('무코팅',''))&&p.id!==37)||(/무코팅/.test(q)&&p.id===37);
  if(p){
@@ -143,12 +144,12 @@ function matchOrder(raw){
 function requestForm(brief='',verified=false){
  if(!verified&&/방수|투명|유포|원형|도무송/.test(brief))return show('주문 가능한 스티커',`<p>현재 초강접 아트지 사각 스티커만 제작합니다. 다섯 가지 규격 중에서 선택해 주세요.</p><div class="routeList"><button onclick="move('p/37')">배달 포장 스티커 보기</button><button onclick="move('list/0')">전체 상품 보기</button></div>`);
  if(!verified&&/배너|시트지|아크릴|폼보드|현수막/.test(brief))return show('등록된 규격을 확인해 주세요',`<p>입력하신 구성은 주문할 수 없습니다. 상품별 크기와 구성품을 확인해 주세요.</p><div class="routeList"><button onclick="move('collection/6')">매장 홍보물 보기</button></div>`);
- if(!verified)return show('등록된 사양을 확인해 주세요',`<p>A3 포스터는 단면 컬러 10매로 제작합니다. 간편 주문에서는 양면 명함, 배달 포장 스티커, 양면 전단지, 컬러 봉투의 정해진 규격과 수량을 선택할 수 있습니다.</p><div class="routeList"><button onclick="move('list/0')">전체 상품에서 찾기</button><button onclick="move('edit')">규격별 간편 편집</button></div>`);
- show('맞춤 견적 요청',`<form id="customForm" class="easyForm"><p>${brief?'상담 요청으로만 저장됩니다. 실제 주문은 상품에 등록된 규격으로만 가능합니다.':'상품과 수량, 용도를 적어 주세요.'}</p>
+ if(!verified)return show('등록된 규격·수량을 확인해 주세요',`<p>입력하신 사양은 간편 주문에 등록된 규격·수량과 달라 바로 견적을 낼 수 없어요. 상품 상세에서 등록 규격을 확인하거나, 상담으로 남겨 주세요. (예: A3 포스터는 단면 컬러 10매)</p><div class="routeList"><button onclick="move('list/0')">전체 상품에서 찾기</button><button onclick="move('edit')">규격별 간편 편집</button></div>`);
+ show('맞춤 견적 요청',`<form id="customForm" class="easyForm"><p>${brief?'상담 요청 내용을 아래에 미리 채워 두었어요. 데모 화면이라 입력 내용은 전송·저장되지 않습니다.':'상품과 수량, 용도를 적어 주세요.'}</p>
  <label>요청 내용<textarea rows="4" name="note" maxlength="550" required placeholder="예) 카페 로고 스티커 1,000매 디자인 의뢰">${esc(brief)}</textarea></label>
  <label>상호 또는 이름<input name="name" maxlength="50" required></label>
- <p>통합 v2 데모입니다. 이름과 요청 내용은 서버에 저장·전송되지 않으며, 실제 발주나 결제는 진행되지 않습니다. <a class="legalLink" href="#policy/privacy" target="_blank" rel="noopener">개인정보 처리방침 ↗</a></p>
- <button class="mainbtn">견적 요청 보내기</button><small role="alert"></small></form>`);
+ <p>통합 v2 데모입니다. 입력한 이름과 요청 내용은 서버에 저장·전송되지 않으며, 실제 발주나 결제는 진행되지 않습니다. 정식 오픈 후 상담 접수가 열립니다. <a class="legalLink" href="#policy/privacy" target="_blank" rel="noopener">개인정보 처리방침 ↗</a></p>
+ <button class="mainbtn">견적 요청 미리보기(데모)</button><small role="alert"></small></form>`);
  $('customForm').onsubmit=e=>{
   e.preventDefault();const f=e.target;
   const note=f.elements.note.value.trim(),name=f.elements.name.value.trim();

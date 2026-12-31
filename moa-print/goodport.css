@@ -217,3 +217,14 @@
 @media(max-width:700px){
  .gpFileBtns a,.gpFileBtns button{flex:1 1 100%;justify-content:center}
 }
+
+/* 태블릿·작은 노트북 히어로 넘침 보정 (768~1024px) */
+@media(max-width:1100px){
+ .firstPrint{aspect-ratio:auto;min-height:300px}
+ .firstPrint .pitch{width:56%}
+ .firstPrint .sentence input{min-width:0}
+}
+@media(max-width:900px){
+ .firstPrint{min-height:0}
+ .firstPrint .pitch{width:100%}
+}

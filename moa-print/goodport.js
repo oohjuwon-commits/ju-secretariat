@@ -128,7 +128,7 @@ function gpGoodpulp(){
  const top=GOODPULP_PRODUCTS.filter(p=>p.status==='판매중').slice(0,8);
  document.title='배달·포장재 (굿펄프) | 굿포트';
  $('main').innerHTML=`<section class="gpPage">
- ${gpPageHead('배달·포장재 · 굿펄프','배달·포장재 (굿펄프)','굿펄프는 친환경 펄프·종이 포장용기를 만드는 배달 포장재 브랜드예요. 스마트스토어에서 바로 구매할 수 있어요.')}
+ ${gpPageHead('배달·포장재 · 굿펄프','배달·포장재 (굿펄프)','굿펄프는 펄프·종이 포장용기를 판매하는 배달 포장재 브랜드예요. 스마트스토어에서 바로 구매할 수 있어요.')}
  <div class="gpNotice"><b>굿펄프 공개 판매가 기준</b> · 가격·재고는 스마트스토어 공개 정보(2026-12-29 수집)이며 변동될 수 있어요.</div>
  <div class="gpCatTiles">${cats.map(([c,n])=>`<button type="button" onclick="gpBulkBrand('goodpulp','${gpA(c)}')"><b>${c}</b><span>${n}개</span></button>`).join('')}</div>
  <div class="gpCtaRow"><a class="mainbtn" href="https://smartstore.naver.com/goodpulp" target="_blank" rel="noopener noreferrer">굿펄프 스마트스토어에서 보기 ↗</a><a class="outline" href="#gp/boxbulk" onclick="gpBulkBrand('goodpulp','전체')">박스 단위 포장재 전체 99종 보기 →</a></div>
@@ -178,29 +178,31 @@ let gpBoxCat='전체';
 function gpBox(){
  document.title='맞춤 박스 제작 | 굿포트';
  $('main').innerHTML=`<section class="gpPage">
- ${gpPageHead('맞춤 박스 제작 · 굿포트 박스 제작','맞춤 박스 제작','단상자·택배박스부터 원하는 크기의 제작박스까지. 규격·골격·수량을 고르면 견적 상담으로 이어져요.')}
- <div class="gpNotice"><b>박스 가격은 확정 전이에요.</b> 수량·골격·인쇄 여부에 따라 달라지므로 이 화면에서는 <b>상담 견적</b>만 안내해요.</div>
+ ${gpPageHead('맞춤 박스 제작 · 굿포트 박스 제작','맞춤 박스 제작','단상자·택배박스부터 원하는 크기의 제작박스까지. 규격·골 종류·수량을 입력하면 견적 상담으로 이어져요.')}
+ <div class="gpNotice"><b>박스 가격은 확정 전이에요.</b> 수량·골 종류·인쇄 여부에 따라 달라지므로 이 화면에서는 <b>상담 견적</b>만 안내해요.</div>
  <div class="gpTabs" id="gpBoxTabs">${GP_BOX_CATS.map(c=>`<button type="button" data-cat="${c}" class="${c===gpBoxCat?'on':''}" onclick="gpBoxSet('${c}')">${c}</button>`).join('')}</div>
  <div id="gpBoxMain"></div>
  <section class="gpBlock">
-  <h2>골격별 강도 한눈에 보기</h2>
+  <h2>골 종류(골판지)별 강도 참고</h2>
   <div class="gpGolGrid">
    <div><b>E골</b><span>두께 약 1.5mm</span><small>가벼운 제품(3kg 이하)에 적합</small></div>
    <div><b>B골</b><span>두께 약 3.0mm</span><small>5kg 이하 제품에 적합</small></div>
    <div><b>A골</b><span>두께 약 5.0mm</span><small>10kg 이하 제품에 적합</small></div>
-   <div><b>BA골</b><span>두께 약 8.0mm</span><small>10~20kg 제품에 적합</small></div>
+   <div><b>BA골</b><span>두께 약 8.0mm</span><small>10~20kg 제품에 적합(참고)</small></div>
   </div>
  </section>
+ <p class="gpSmall">무게 기준은 일반적인 참고치이며 원지·구조·압축강도에 따라 달라질 수 있어요.</p>
  <section class="gpBlock gpQuoteBox" aria-labelledby="gpBoxQuoteTitle">
   <h2 id="gpBoxQuoteTitle">맞춤 박스 제작 상담</h2>
-  <p>원하는 가로·세로·높이와 골격·재질·인쇄 여부를 골라 주세요. 입력한 조건으로 상담을 신청할 수 있어요. (데모: 실제 접수·결제 없음)</p>
+  <p>원하는 가로·세로·높이와 골 종류·재질·인쇄 여부를 골라 주세요. 입력한 조건으로 상담을 신청할 수 있어요. (데모: 실제 접수·결제 없음)</p>
   <div class="gpBoxForm">
-   <label>가로 (mm)<input id="gpBw" type="number" inputmode="numeric" min="50" max="2000" placeholder="300"></label>
-   <label>세로 (mm)<input id="gpBh" type="number" inputmode="numeric" min="50" max="2000" placeholder="200"></label>
-   <label>높이 (mm)<input id="gpBd" type="number" inputmode="numeric" min="30" max="2000" placeholder="150"></label>
-   <label>골격<select id="gpBg"><option>E골 (약 1.5mm · 3kg 이하)</option><option>B골 (약 3.0mm · 5kg 이하)</option><option>A골 (약 5.0mm · 10kg 이하)</option><option>BA골 (약 8.0mm · 10~20kg 이하)</option></select></label>
+   <label>가로 (mm)<input id="gpBw" type="number" inputmode="numeric" min="50" max="2000" placeholder="예) 300"></label>
+   <label>세로 (mm)<input id="gpBh" type="number" inputmode="numeric" min="50" max="2000" placeholder="예) 200"></label>
+   <label>높이 (mm)<input id="gpBd" type="number" inputmode="numeric" min="30" max="2000" placeholder="예) 150"></label>
+   <label>골 종류<select id="gpBg"><option>E골 (약 1.5mm · 3kg 이하 기준)</option><option>B골 (약 3.0mm · 5kg 이하 기준)</option><option>A골 (약 5.0mm · 10kg 이하 기준)</option><option>BA골 (약 8.0mm · 10~20kg 기준)</option></select></label>
    <label>재질<select id="gpBm"><option>실속형 (가격 우선)</option><option>강력형 (강도 우선)</option></select></label>
    <label>인쇄<select id="gpBi"><option>인쇄 없음</option><option>1도 인쇄</option></select></label>
+   <label>희망 수량 (묶음)<input id="gpBq" type="number" inputmode="numeric" min="1" max="10000" placeholder="예) 10"></label>
   </div>
   <button type="button" class="mainbtn" onclick="gpBoxQuote()">이 조건으로 견적 상담하기</button>
   <p class="gpSmall">정식 오픈 시 자동견적으로 예상 금액을 확인하고, 인쇄·대량 주문은 별도 상담으로 이어집니다.</p>
@@ -212,7 +214,7 @@ function gpBoxSet(c){gpBoxCat=c;document.querySelectorAll('#gpBoxTabs button').f
 function gpBoxRender(){
  const box=$('gpBoxMain');if(!box)return;
  if(gpBoxCat==='맞춤 제작'){
-  box.innerHTML=`<div class="gpCustomCard"><h3>원하는 규격이 없나요?</h3><p>가로·세로·높이와 골격을 입력하면 <b>맞춤 제작 박스</b>로 상담해 드려요. 아래 <b>맞춤 박스 제작 상담</b>에서 조건을 입력해 주세요.</p></div>`;
+  box.innerHTML=`<div class="gpCustomCard"><h3>원하는 규격이 없나요?</h3><p>가로·세로·높이와 골 종류를 입력하면 <b>맞춤 제작 박스</b>로 상담해 드려요. 아래 <b>맞춤 박스 제작 상담</b>에서 조건을 입력해 주세요.</p></div>`;
   return;
  }
  const list=gpBoxCat==='전체'?GP_BOXES:GP_BOXES.filter(b=>b.cat===gpBoxCat);
@@ -220,7 +222,7 @@ function gpBoxRender(){
   <div class="gpBoxIcon" aria-hidden="true">📦</div>
   <small class="gpBrandTag">굿포트 박스 제작 · ${b.cat}</small>
   <h3>${b.name}</h3>
-  <dl><div><dt>골격</dt><dd>${b.gol}</dd></div><div><dt>묶음</dt><dd>${b.qty}</dd></div><div><dt>용도</dt><dd>${b.use}</dd></div></dl>
+  <dl><div><dt>골 종류</dt><dd>${b.gol}</dd></div><div><dt>묶음</dt><dd>${b.qty}</dd></div><div><dt>용도</dt><dd>${b.use}</dd></div></dl>
   <p class="gpBoxPrice">가격 확정 전 · 견적 문의</p>
   <button type="button" class="outline" onclick="gpBoxAsk('${b.name} · ${b.gol} · ${b.qty}')">이 규격 상담하기</button>
  </article>`).join('')}</div>`;
@@ -229,14 +231,15 @@ function gpBoxAsk(spec){
  requestForm(`박스 견적 상담 — ${spec} · 수량/인쇄 여부를 적어 주세요`,true);
 }
 function gpBoxQuote(){
- const w=+$('gpBw').value,h=+$('gpBh').value,d=+$('gpBd').value;
- if(!(w>=50&&h>=50&&d>=30)){toast('가로·세로·높이를 mm 단위로 입력해 주세요.');return;}
+ const w=+$('gpBw').value,h=+$('gpBh').value,d=+$('gpBd').value,q=+($('gpBq').value||1);
+ if(!(w>=50&&w<=2000&&h>=50&&h<=2000&&d>=30&&d<=2000)){toast('가로·세로·높이는 50~2,000mm 범위로 입력해 주세요.');return;}
+ if(!(q>=1&&q<=10000)){toast('희망 수량은 1~10,000묶음 범위로 입력해 주세요.');return;}
  const g=$('gpBg').value,m=$('gpBm').value,i=$('gpBi').value;
- gpBoxAsk(`${w}×${h}×${d} mm · ${g} · ${m} · ${i}`);
+ gpBoxAsk(`${w}×${h}×${d} mm · ${g} · ${m} · ${i} · 희망 수량 ${q}묶음`);
 }
 
 /* ---------- 박스 단위 포장재 (굿펄프 99 + 굿포트 포장재(박스 단위) 대표 라인) ---------- */
-const GP_BULK_JB={
+const GP_BULK_LINE_A={
  cats:[['T시리즈',72],['초밥용기',52],['반찬/도시락',74],['종이/펄프/나무용기',125],['죽/탕/국',29],['잠금용기',46],['소스/델리/음료',68],['기타',39]],
  items:[
   {name:'T시리즈 사각 용기 250ml',mat:'PP',size:'115×115×30mm',pack:'500개 포장(50개×10)',use:'도시락·반찬·델리'},
@@ -245,7 +248,7 @@ const GP_BULK_JB={
   {name:'초밥 펄프 용기 0호',mat:'펄프',size:'138×80×24mm',pack:'800개입',use:'스시·롤·디저트'}
  ]
 };
-const GP_BULK_DURE={
+const GP_BULK_LINE_B={
  cats:['회·초밥','종이트레이','도시락','샐러드·반찬','베이커리','종이컵','알루미늄','펄프(바가스)','수산·정육','생분해 PLA','은박','잡화'],
  items:[
   {name:'펄프 도시락 용기 850ml · 투명뚜껑 (크라프트)',mat:'펄프',size:'850ml',pack:'500개입'},
@@ -281,7 +284,7 @@ function gpBoxbulk(){
  document.title='박스 단위 포장재 | 굿포트';
  $('main').innerHTML=`<section class="gpPage">
  ${gpPageHead('박스 단위 포장재','박스 단위 포장재','사장님 매장에서 쓰는 용기·포장재를 박스(묶음) 단위로 모았어요. 굿펄프 공개 판매가는 그대로, 추가 라인업은 견적으로 안내해요.')}
- <div class="gpNotice"><b>굿펄프 제품은 공개 판매가로 바로 주문</b> · <b>굿포트 포장재(박스 단위)</b> 대표 라인업은 가격 확정 전이라 <b>박스 단위 견적 문의</b>로 안내해요.</div>
+ <div class="gpNotice"><b>굿펄프 제품은 스마트스토어에서 바로 구매</b> · <b>굿포트 포장재(박스 단위)</b> 대표 라인업은 가격 확정 전이라 <b>박스 단위 견적 문의</b>로 안내해요.</div>
  <div id="gpBulkMain"></div>
  <p class="gpSmall">굿펄프 판매가는 스마트스토어 공개 정보(2026-12-29 수집)이며 재고·가격은 변동될 수 있어요. 굿포트 포장재(박스 단위) 라인업은 공개 카탈로그 기준 대표 상품만 미리 보여드리며, 정식 오픈 시 전체 박스 단위 DB와 실시간 견적이 연동됩니다.</p>
  </section>`;
@@ -289,11 +292,11 @@ function gpBoxbulk(){
 }
 function gpBulkPageRender(){
  const box=$('gpBulkMain');if(!box)return;
- const tabs=[['goodpulp','굿펄프 ('+GOODPULP_PRODUCTS.length+')'],['jb','굿포트 포장재 · 일회용 용기'],['dure','굿포트 포장재 · 종이·펄프'],['all','전체 보기']];
+ const tabs=[['goodpulp','굿펄프 ('+GOODPULP_PRODUCTS.length+')'],['lineA','굿포트 포장재 · 일회용 용기'],['lineB','굿포트 포장재 · 종이·펄프'],['all','전체 보기']];
  let html=`<div class="gpTabs gpBulkTabs">${tabs.map(([k,l])=>`<button type="button" class="${gpBulkState.brand===k?'on':''}" onclick="gpBulkBrand('${k}')">${l}</button>`).join('')}</div>`;
  if(gpBulkState.brand==='goodpulp'||gpBulkState.brand==='all')html+=gpBulkGoodpulpHTML();
- if(gpBulkState.brand==='jb'||gpBulkState.brand==='all')html+=gpBulkJbHTML();
- if(gpBulkState.brand==='dure'||gpBulkState.brand==='all')html+=gpBulkDureHTML();
+ if(gpBulkState.brand==='lineA'||gpBulkState.brand==='all')html+=gpBulkLineAHTML();
+ if(gpBulkState.brand==='lineB'||gpBulkState.brand==='all')html+=gpBulkLineBHTML();
  box.innerHTML=html;
 }
 function gpBulkGoodpulpHTML(){
@@ -305,19 +308,19 @@ function gpBulkGoodpulpHTML(){
   <div class="gpBulkGrid">${list.map(gpGoodpulpCard).join('')}</div>
  </section>`;
 }
-function gpBulkJbHTML(){
- return `<section class="gpBlock" id="gpBulkJb">
+function gpBulkLineAHTML(){
+ return `<section class="gpBlock" id="gpBulkLineA">
   <div class="gpBlockHead"><h2>굿포트 포장재(박스 단위) · 일회용 용기 <small>공개 목록 505종</small></h2><span class="gpBrandTag gpGood">굿포트 포장재(박스 단위)</span></div>
-  <div class="gpChips readOnly">${GP_BULK_JB.cats.map(([c,n])=>`<span>${c} <b>${n}</b></span>`).join('')}</div>
+  <div class="gpChips readOnly">${GP_BULK_LINE_A.cats.map(([c,n])=>`<span>${c} <b>${n}</b></span>`).join('')}</div>
   <p class="gpSmall">8개 카테고리 505종(공개 목록 기준). 대표 상품의 규격·포장 수량만 먼저 보여드려요.</p>
-  <div class="gpBulkGrid">${GP_BULK_JB.items.map(it=>gpBulkItemCard(it,'gpGood')).join('')}</div>
+  <div class="gpBulkGrid">${GP_BULK_LINE_A.items.map(it=>gpBulkItemCard(it,'gpGood')).join('')}</div>
  </section>`;
 }
-function gpBulkDureHTML(){
- return `<section class="gpBlock" id="gpBulkDure">
+function gpBulkLineBHTML(){
+ return `<section class="gpBlock" id="gpBulkLineB">
   <div class="gpBlockHead"><h2>굿포트 포장재(박스 단위) · 종이·펄프 <small>대표 16종</small></h2><span class="gpBrandTag gpGood">굿포트 포장재(박스 단위)</span></div>
-  <div class="gpChips readOnly">${GP_BULK_DURE.cats.map(c=>`<span>${c}</span>`).join('')}</div>
-  <div class="gpBulkGrid">${GP_BULK_DURE.items.map(it=>gpBulkItemCard(it,'gpGood')).join('')}</div>
+  <div class="gpChips readOnly">${GP_BULK_LINE_B.cats.map(c=>`<span>${c}</span>`).join('')}</div>
+  <div class="gpBulkGrid">${GP_BULK_LINE_B.items.map(it=>gpBulkItemCard(it,'gpGood')).join('')}</div>
  </section>`;
 }
 function gpA(s){return String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'")}
@@ -348,7 +351,7 @@ function gpGport(){
  ${gpPageHead('AI·SNS 구독 · 굿포트','AI·SNS 구독 (굿포트)','사장님이 가게에 집중할 수 있게, 매달 올릴 SNS 콘텐츠와 홍보물을 굿포트가 챙겨 드려요.')}
  <div class="gpNotice"><b>준비 중 · 데모</b> · 요금과 구성은 정식 오픈 전 예시이며, 지금은 신청·결제가 연결되지 않아요.</div>
  <div class="gpTiers">${GP_TIERS.map(([name,price,desc,cond],i)=>`<article class="gpTier ${i===1?'best':''}"><small>${i===1?'★ 추천':'요금제 0'+(i+1)}</small><h3>${name}</h3><strong>월 ${money(price)}</strong><p>${desc}</p><em>${cond}</em></article>`).join('')}</div>
- <div class="gpCtaRow"><button type="button" class="mainbtn" onclick="gpSoon('굿포트 AI·SNS 구독은 정식 오픈 후 신청할 수 있어요. 지금은 안내만 제공합니다.')">오픈 소식 받기 (데모)</button><a class="outline" href="#ai/promo">행사 홍보 인쇄물 보기 →</a><a class="outline" href="#gp/grant">지원금 체크 보기 →</a></div>
+ <div class="gpCtaRow"><button type="button" class="mainbtn" onclick="gpSoon('굿포트 AI·SNS 구독은 정식 오픈 후 신청할 수 있어요. 지금은 요금·구성 안내만 제공합니다.')">구독 안내 보기</button><a class="outline" href="#ai/promo">행사 홍보 인쇄물 보기 →</a><a class="outline" href="#gp/grant">지원금 체크 보기 →</a></div>
  <section class="gpBlock"><h2>굿포트가 하는 일</h2><ul class="gpBullets">
   <li>직접 6평 매장을 운영해 본 팀이 만들었어요.</li>
   <li>매달 올릴 SNS 콘텐츠(피드·숏폼·캡션)를 사장님 사진으로 만들어 드려요.</li>
@@ -365,7 +368,7 @@ const GP_GRANTS=[
  ['초기창업패키지','2027년 1월','창업기업(업력 3년 이내) 사업화 자금 등'],
  ['모두의 창업 프로젝트','2027년 2~3월','예비창업자·이종 창업 희망 기창업자 · 연 2회 2만 명'],
  ['소상공인 생활문화 혁신지원','2027년 1월','주관기관 패키지(제품개발·서비스·공동 개발) · 500개사'],
- ['소상공인 사회보험료 지원','2027년 1월~','자영업자 고용보험료 50~80% · 최대 5년'],
+ ['소상공인 사회보험료 지원(고용·산재)','2026년 12월 30일~ (순차)','자영업자 고용보험료·사업주 산재보험료 50~80% · 최대 5년'],
  ['소상공인 IP 창출지원','상시(예산 소진 시)','상표 출원 지원 60만 원 이내 · IP 종합패키지 1,760만 원 이내']
 ];
 function gpGrant(){
@@ -381,6 +384,6 @@ function gpGrant(){
   <li>공통 서류(사업자등록증·매출 증빙·신청서)를 1세트 준비했어요.</li>
  </ol></section>
  <div class="gpCtaRow"><button type="button" class="mainbtn" onclick="requestForm('지원금 체크 상담 — 업종·업력·관심 사업을 적어 주세요',true)">내 사업에 맞는 지원금 체크 상담 (데모)</button><a class="outline" href="#gp/gport">굿포트 구독 안내 →</a></div>
- <p class="gpSmall">공고 일정·금액·자격은 변경될 수 있습니다. 본 화면은 2027년 통합공고 기준 안내용 예시이며, 실제 신청은 소상공인24·기업마당·K-Startup 등 공식 누리집에서 확인하세요.</p>
+ <p class="gpSmall">공고 일정·금액·자격은 변경될 수 있습니다. 본 화면은 2027년 통합공고(2026년 12월 30일 기준) 안내용 예시이며, 실제 신청은 소상공인24·기업마당·K-Startup 등 공식 누리집에서 확인하세요.</p>
  </section>`;
 }

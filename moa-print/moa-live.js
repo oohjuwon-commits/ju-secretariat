@@ -81,7 +81,7 @@ function cardRender(){
   ${nudge}
   <div class="cardPrice"><div><span>${qty.toLocaleString('ko-KR')}매 · ${p.s[d.size]} mm · ${p.m[d.material]} · ${p.f[d.finish]}</span><strong>${money(cost)}</strong></div>
    <div class="gpBreak"><span>상품가 ${money(cost)}</span><i>+</i><span>예상 배송비 ${ship?money(ship):'무료'}</span><i>=</i><b>총액 ${money(total)}</b></div>
-   <p>배송비 별도(결제 시 합산) · 5만 원 이상 무료배송 · 같은 배송 그룹 상품과 합배송 시 배송비가 달라질 수 있어요</p></div>
+   <p>배송비 별도(결제 시 합산) · 일부 상품 5만 원 이상 무료배송(명함·스티커·전단지·봉투는 규격·수량별 배송비 적용) · 같은 배송 그룹 합배송 시 배송비가 달라질 수 있어요</p></div>
   <div class="cardActions"><button type="button" class="mainbtn" onclick="cardGo()">이 사양으로 주문하기</button><button type="button" class="outline" onclick="dial.close()">닫기</button></div>`;
 }
 function cardOrderSection(){
@@ -89,7 +89,7 @@ function cardOrderSection(){
  return `<section class="cardOrder" aria-labelledby="cardOrderTitle">
   <div class="cardOrderHead"><div><small class="cardEyebrow">통합 명함 주문</small><h2 id="cardOrderTitle">명함은 수량부터 고르세요</h2><p>100매부터 2,000매까지 한 주문창에서 가격을 비교하고 바로 주문할 수 있어요. 500매가 기본 선택이에요.</p></div><button type="button" class="outline cardOpen" onclick="cardOrder(2)">명함 주문창 열기 · ★500매</button></div>
   <div class="cardTiers">${tiles}</div>
-  <p class="cardNote">100매·200매는 <b>소량 인디고(디지털)</b>, 500매 이상은 <b>일반지 명함(합판)</b>이에요. 표시가는 상품가이며 <b>상품가 + 예상 배송비 = 총액</b>은 주문창에서 확인할 수 있어요 · 5만 원 이상 무료배송</p>
+  <p class="cardNote">100매·200매는 <b>소량 인디고(디지털)</b>, 500매 이상은 <b>일반지 명함(합판)</b>이에요. 표시가는 상품가이며 <b>상품가 + 예상 배송비 = 총액</b>은 주문창에서 확인할 수 있어요 · 일부 상품 5만 원 이상 무료배송</p>
  </section>`
 }
 function cardOrderInline(d){
